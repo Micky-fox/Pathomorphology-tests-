@@ -1,0 +1,1391 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Патоморфологія — Інтерактивний тренажер (198 тестів)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans min-h-screen flex flex-col selection:bg-rose-500 selection:text-white transition-colors duration-200">
+
+    <!-- Верхня панель навігації -->
+    <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+            <button onclick="goHome()" class="flex items-center gap-3 text-left group focus:outline-none">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-rose-600 to-indigo-700 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform shrink-0">
+                    <!-- Іконка мікроскопа (SVG) -->
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 3h6m-5 0v5a2 2 0 002 2h0a2 2 0 002-2V3m-2 7v4m-5 4h10m-8 3h6M6 18a6 6 0 016-6h2a4 4 0 014 4v2"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="font-bold text-base sm:text-lg leading-tight text-slate-900 dark:text-white">Патоморфологія</h1>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Банк тестів до заліку • 198 питань</p>
+                </div>
+            </button>
+
+            <div class="flex items-center gap-2">
+                <button id="btn-home-nav" onclick="goHome()" class="hidden px-3 py-2 text-xs sm:text-sm font-medium rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
+                    ← Меню
+                </button>
+                <button onclick="toggleTheme()" title="Змінити тему" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
+                    <svg id="icon-sun" class="w-5 h-5 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+                    </svg>
+                    <svg id="icon-moon" class="w-5 h-5 block dark:hidden text-slate-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Основний контейнер -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6">
+
+        <!-- ЕКРАН 1: ГОЛОВНЕ МЕНЮ -->
+        <section id="view-home" class="space-y-6">
+            <!-- Статистика прогресу -->
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <div>
+                        <h2 class="text-lg font-bold text-slate-900 dark:text-white">Твій прогрес підготовки</h2>
+                        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Автоматичне збереження результатів у браузері</p>
+                    </div>
+                    <button onclick="openResetModal()" class="text-xs font-medium text-rose-600 dark:text-rose-400 hover:underline px-2 py-1 rounded-lg hover:bg-rose-50 dark:hover:bg-rose-950/50 transition">
+                        Скинути прогрес
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+                    <div class="bg-slate-50 dark:bg-slate-800/60 rounded-xl p-3.5 border border-slate-100 dark:border-slate-800">
+                        <div class="text-xs text-slate-500 dark:text-slate-400 mb-1">Вивчено питань</div>
+                        <div class="text-xl sm:text-2xl font-extrabold text-indigo-600 dark:text-indigo-400">
+                            <span id="stat-learned">0</span><span class="text-sm font-medium text-slate-400"> / 198</span>
+                        </div>
+                    </div>
+                    <div class="bg-slate-50 dark:bg-slate-800/60 rounded-xl p-3.5 border border-slate-100 dark:border-slate-800">
+                        <div class="text-xs text-slate-500 dark:text-slate-400 mb-1">Точність відповідей</div>
+                        <div class="text-xl sm:text-2xl font-extrabold text-emerald-600 dark:text-emerald-400">
+                            <span id="stat-accuracy">0</span>%
+                        </div>
+                    </div>
+                    <div class="bg-slate-50 dark:bg-slate-800/60 rounded-xl p-3.5 border border-slate-100 dark:border-slate-800">
+                        <div class="text-xs text-slate-500 dark:text-slate-400 mb-1">Активні помилки</div>
+                        <div class="text-xl sm:text-2xl font-extrabold text-rose-600 dark:text-rose-400" id="stat-mistakes">0</div>
+                    </div>
+                    <div class="bg-slate-50 dark:bg-slate-800/60 rounded-xl p-3.5 border border-slate-100 dark:border-slate-800">
+                        <div class="text-xs text-slate-500 dark:text-slate-400 mb-1">Кращий залік (12-б.)</div>
+                        <div class="text-xl sm:text-2xl font-extrabold text-amber-600 dark:text-amber-400" id="stat-best-grade">—</div>
+                    </div>
+                </div>
+
+                <!-- Прогрес-бар -->
+                <div class="mt-4">
+                    <div class="flex justify-between text-xs text-slate-500 dark:text-slate-400 mb-1.5">
+                        <span>Загальне охоплення бази</span>
+                        <span id="stat-percent-bar">0%</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                        <div id="progress-bar-fill" class="h-full bg-gradient-to-r from-rose-500 to-indigo-600 rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Налаштування перед стартом -->
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-wrap items-center justify-between gap-4">
+                <div class="flex flex-wrap items-center gap-4 sm:gap-6">
+                    <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
+                        <input type="checkbox" id="opt-shuffle" checked class="w-4 h-4 rounded text-rose-600 focus:ring-rose-500">
+                        <span class="text-sm font-medium text-slate-700 dark:text-slate-300">Перемішувати варіанти відповідей</span>
+                    </label>
+                    <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
+                        <input type="checkbox" id="opt-instant-exam" class="w-4 h-4 rounded text-rose-600 focus:ring-rose-500">
+                        <span class="text-sm font-medium text-slate-700 dark:text-slate-300">Показувати відповідь одразу в заліку</span>
+                    </label>
+                </div>
+                <span class="text-xs text-slate-400">Версія бази: v6 (повна)</span>
+            </div>
+
+            <!-- 4 головні режими роботи -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Режим 1: Симулятор заліку -->
+                <button onclick="startExam()" class="text-left group bg-gradient-to-br from-rose-600 to-indigo-700 hover:from-rose-500 hover:to-indigo-600 text-white rounded-2xl p-6 shadow-md hover:shadow-lg transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-white/20 backdrop-blur-sm">Іспит / Залік</span>
+                            <span class="text-2xl">🎓</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-1.5">Симулятор заліку (50 питань)</h3>
+                        <p class="text-sm text-rose-100 leading-relaxed">50 випадкових питань з усієї бази, таймер на 45 хвилин (можна ставити на паузу), підрахунок відсотків та оцінки за 12-бальною шкалою.</p>
+                    </div>
+                    <div class="mt-5 inline-flex items-center gap-2 text-sm font-semibold">
+                        <span>Розпочати залік</span>
+                        <span class="group-hover:translate-x-1 transition-transform">→</span>
+                    </div>
+                </button>
+
+                <!-- Режим 2: Навчання по розділах -->
+                <button onclick="openTopics()" class="text-left group bg-white dark:bg-slate-900 hover:border-indigo-400 dark:hover:border-indigo-500 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400">15 тематичних блоків</span>
+                            <span class="text-2xl">📚</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-1.5">Навчання по розділах</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Послідовне або випадкове проходження тем: від альтерації, дистрофій та запалення до патології систем органів і вагітності.</p>
+                    </div>
+                    <div class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-indigo-600 dark:text-indigo-400">
+                        <span>Обрати розділ</span>
+                        <span class="group-hover:translate-x-1 transition-transform">→</span>
+                    </div>
+                </button>
+
+                <!-- Режим 3: Робота над помилками -->
+                <button onclick="startMistakesMode()" class="text-left group bg-white dark:bg-slate-900 hover:border-rose-400 dark:hover:border-rose-500 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span id="badge-mistakes-count" class="px-3 py-1 rounded-full text-xs font-semibold bg-rose-50 dark:bg-rose-950 text-rose-600 dark:text-rose-400">0 питань у списку</span>
+                            <span class="text-2xl">🎯</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-1.5">Робота над помилками</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Автоматично збирає питання, у яких ти помилився. При правильній відповіді тест вилучається зі списку помилок.</p>
+                    </div>
+                    <div class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-rose-600 dark:text-rose-400">
+                        <span>Відпрацювати помилки</span>
+                        <span class="group-hover:translate-x-1 transition-transform">→</span>
+                    </div>
+                </button>
+
+                <!-- Режим 4: Шпаргалка / База тестів -->
+                <button onclick="openCheatSheet()" class="text-left group bg-white dark:bg-slate-900 hover:border-emerald-400 dark:hover:border-emerald-500 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400">Пошук та фільтри</span>
+                            <span class="text-2xl">🔎</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-1.5">Шпаргалка / Усі 198 тестів</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Швидкий пошук за ключовими словами, фільтрація за розділами, підсвітка правильних відповідей та пояснення до кожного питання.</p>
+                    </div>
+                    <div class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-emerald-600 dark:text-emerald-400">
+                        <span>Відкрити базу</span>
+                        <span class="group-hover:translate-x-1 transition-transform">→</span>
+                    </div>
+                </button>
+            </div>
+        </section>
+
+        <!-- ЕКРАН 2: ВИБІР РОЗДІЛІВ -->
+        <section id="view-topics" class="hidden space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">Розділи патоморфології</h2>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">Оберіть тему для вивчення або запустіть усі 198 питань підряд</p>
+                </div>
+                <button onclick="startAllSequential()" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm transition">
+                    Пройти всі 198 питань
+                </button>
+            </div>
+
+            <div id="topics-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                <!-- Генерується через JS -->
+            </div>
+        </section>
+
+        <!-- ЕКРАН 3: ТЕСТУВАННЯ (ЗАЛІК / НАВЧАННЯ / ПОМИЛКИ) -->
+        <section id="view-quiz" class="hidden space-y-4">
+            <!-- Шапка тесту з таймером та прогресом -->
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span id="quiz-mode-badge" class="px-2.5 py-0.5 rounded-lg text-xs font-semibold bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300">Режим</span>
+                        <span id="quiz-topic-label" class="text-xs text-slate-500 dark:text-slate-400 truncate max-w-[200px] sm:max-w-xs"></span>
+                    </div>
+                    <div class="text-sm font-bold text-slate-800 dark:text-slate-200 mt-1">
+                        Питання <span id="quiz-current-num">1</span> з <span id="quiz-total-num">50</span>
+                    </div>
+                </div>
+
+                <!-- Таймер для заліку -->
+                <div id="exam-timer-box" class="hidden flex items-center gap-2 bg-slate-100 dark:bg-slate-800 px-3 py-1.5 rounded-xl">
+                    <span class="text-base">⏱️</span>
+                    <span id="exam-timer-text" class="font-mono font-bold text-sm sm:text-base text-slate-800 dark:text-slate-100">45:00</span>
+                    <button id="btn-pause-timer" onclick="toggleTimerPause()" class="text-xs px-2 py-1 rounded-lg bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-200 shadow-sm hover:bg-slate-50 transition">
+                        Пауза
+                    </button>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <button id="btn-finish-early" onclick="finishQuiz()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 dark:bg-slate-700 dark:hover:bg-slate-600 text-white text-xs sm:text-sm font-semibold transition">
+                        Завершити
+                    </button>
+                </div>
+            </div>
+
+            <!-- Смужка навігації по питаннях -->
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-3 border border-slate-200 dark:border-slate-800 shadow-sm">
+                <div id="quiz-nav-pills" class="flex gap-1.5 overflow-x-auto pb-1">
+                    <!-- Номери питань -->
+                </div>
+            </div>
+
+            <!-- Картка поточного питання -->
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-7 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5">
+                <div class="flex items-start justify-between gap-3">
+                    <span id="question-id-tag" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 shrink-0">
+                        № 1
+                    </span>
+                    <span id="question-topic-tag" class="text-xs text-right text-slate-400">
+                        Розділ
+                    </span>
+                </div>
+
+                <h3 id="question-text" class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white leading-snug">
+                    Текст питання...
+                </h3>
+
+                <!-- Варіанти відповідей -->
+                <div id="options-container" class="space-y-2.5">
+                    <!-- Варіанти -->
+                </div>
+
+                <!-- Панель пояснення та дій -->
+                <div class="pt-2 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 dark:border-slate-800">
+                    <button onclick="toggleExplanation()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/60 dark:hover:bg-amber-900/60 text-amber-800 dark:text-amber-300 text-sm font-semibold transition">
+                        <span>💡 Пояснення</span>
+                    </button>
+
+                    <div class="flex items-center gap-2 ml-auto">
+                        <button id="btn-prev-q" onclick="prevQuestion()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-sm font-semibold transition disabled:opacity-40">
+                            ← Назад
+                        </button>
+                        <button id="btn-next-q" onclick="nextQuestion()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm transition">
+                            Далі →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Блок пояснення -->
+                <div id="explanation-box" class="hidden rounded-xl p-4 bg-amber-50/80 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 text-sm text-slate-800 dark:text-slate-200 leading-relaxed">
+                    <div class="font-bold text-amber-800 dark:text-amber-300 mb-1">Медичне пояснення:</div>
+                    <p id="explanation-text"></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ЕКРАН 4: РЕЗУЛЬТАТИ ТЕСТУВАННЯ -->
+        <section id="view-results" class="hidden space-y-6">
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm text-center space-y-4">
+                <div id="result-emoji" class="text-5xl">🎉</div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white" id="result-title">Залік завершено!</h2>
+                <p class="text-sm text-slate-500 dark:text-slate-400" id="result-subtitle">Твій підсумковий результат</p>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-2xl mx-auto pt-2">
+                    <div class="bg-slate-50 dark:bg-slate-800/70 p-4 rounded-2xl">
+                        <div class="text-xs text-slate-500 dark:text-slate-400">Правильно</div>
+                        <div class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400" id="res-correct">0 / 50</div>
+                    </div>
+                    <div class="bg-slate-50 dark:bg-slate-800/70 p-4 rounded-2xl">
+                        <div class="text-xs text-slate-500 dark:text-slate-400">Відсоток</div>
+                        <div class="text-2xl font-extrabold text-indigo-600 dark:text-indigo-400" id="res-percent">0%</div>
+                    </div>
+                    <div class="bg-slate-50 dark:bg-slate-800/70 p-4 rounded-2xl">
+                        <div class="text-xs text-slate-500 dark:text-slate-400">Оцінка (12-б.)</div>
+                        <div class="text-2xl font-extrabold text-amber-600 dark:text-amber-400" id="res-grade">0</div>
+                    </div>
+                    <div class="bg-slate-50 dark:bg-slate-800/70 p-4 rounded-2xl">
+                        <div class="text-xs text-slate-500 dark:text-slate-400">Статус</div>
+                        <div class="text-lg font-extrabold mt-0.5" id="res-status">Складено</div>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-3 pt-4">
+                    <button onclick="goHome()" class="px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-sm font-semibold transition">
+                        На головну
+                    </button>
+                    <button id="btn-retry-mistakes-res" onclick="startMistakesMode()" class="px-5 py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold shadow-sm transition">
+                        Робота над помилками
+                    </button>
+                    <button onclick="startExam()" class="px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm transition">
+                        Новий залік (50 питань)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Детальний розбір відповідей -->
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white">Розбір відповідей</h3>
+                    <label class="inline-flex items-center gap-2 text-xs sm:text-sm text-slate-600 dark:text-slate-400 cursor-pointer">
+                        <input type="checkbox" id="filter-only-wrong" onchange="renderResultsList()" class="rounded text-rose-600">
+                        <span>Показати лише помилки</span>
+                    </label>
+                </div>
+                <div id="results-review-list" class="space-y-3">
+                    <!-- Список розбору -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ЕКРАН 5: ШПАРГАЛКА / БАЗА ВСІХ ТЕСТІВ -->
+        <section id="view-cheatsheet" class="hidden space-y-4">
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h2 class="text-xl font-bold text-slate-900 dark:text-white">Шпаргалка — База всіх 198 тестів</h2>
+                    <span id="cheatsheet-counter" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">Знайдено: 198</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div class="sm:col-span-2 relative">
+                        <input type="text" id="search-input" oninput="renderCheatSheet()" placeholder="Пошук за питанням або відповіддю (напр. некроз, гістамін, інфаркт)..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                    </div>
+                    <select id="topic-filter-select" onchange="renderCheatSheet()" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <option value="all">Усі 15 розділів (198)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="cheatsheet-list" class="space-y-3">
+                <!-- Картки тестів -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Модальне вікно повідомлень / підтвердження (замість alert/confirm) -->
+    <div id="custom-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-6 border border-slate-200 dark:border-slate-800 shadow-xl space-y-4">
+            <h3 id="modal-title" class="text-lg font-bold text-slate-900 dark:text-white">Повідомлення</h3>
+            <p id="modal-body" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+            <div id="modal-actions" class="flex justify-end gap-2 pt-2">
+                <!-- Кнопки -->
+            </div>
+        </div>
+    </div>
+
+    <footer class="border-t border-slate-200 dark:border-slate-800 py-4 text-center text-xs text-slate-400">
+        Тренажер з патоморфології • Підготовка до заліку та іспиту
+    </footer>
+
+    <script>
+        // ==========================================
+        // 1. ТЕМАТИЧНІ РОЗДІЛИ (15 БЛОКІВ)
+        // ==========================================
+        const TOPICS = [
+            { id: 1, title: "1. Пошкодження, дистрофії та некроз", range: [1, 10] },
+            { id: 2, title: "2. Імунопатологія та алергія", range: [11, 20] },
+            { id: 3, title: "3. Запалення", range: [21, 30] },
+            { id: 4, title: "4. Порушення кровообігу", range: [31, 40] },
+            { id: 5, title: "5. Гіпоксія та крововтрата", range: [41, 50] },
+            { id: 6, title: "6. Загальне вчення про хворобу", range: [51, 60] },
+            { id: 7, title: "7. Пухлини", range: [61, 70] },
+            { id: 8, title: "8. Патологія крові та лейкози", range: [71, 90] },
+            { id: 9, title: "9. Патологія нервової системи", range: [91, 100] },
+            { id: 10, title: "10. Ендокринна патологія", range: [101, 120] },
+            { id: 11, title: "11. Серцево-судинна система", range: [121, 140] },
+            { id: 12, title: "12. Дихальна система", range: [141, 160] },
+            { id: 13, title: "13. Травна система та печінка", range: [161, 178] },
+            { id: 14, title: "14. Сечовидільна система", range: [179, 188] },
+            { id: 15, title: "15. Патологія вагітності та пологів", range: [189, 198] }
+        ];
+
+        // ==========================================
+        // 2. ПОВНА БАЗА ДАНИХ (УСІ 198 ПИТАНЬ)
+        // ==========================================
+        const QUESTIONS = [
+            { id: 1, q: "Що таке альтерація?", options: ["Пошкодження", "Змертвіня", "Порушення трофіки", "Синтез речовин", "Інтоксикація"], a: 0, exp: "Альтерація (лат. alteratio — зміна) — це пошкодження клітин, міжклітинної речовини, тканин і органів, що супроводжується порушенням їх життєдіяльності." },
+            { id: 2, q: "Найважливішим показником вуглеводневого обміну є:", options: ["Кількість інсуліну", "Відкладання глікогену в печінці", "Рівень глюкози в крові", "Вміст глюкози в сечі", "Патологія підшлункової залози"], a: 2, exp: "Гомеостаз вуглеводного обміну насамперед оцінюється за концентрацією глюкози в крові (у нормі 3,3–5,5 ммоль/л)." },
+            { id: 3, q: "Ділянка мертвої тканини, яка не піддається аутолізу:", options: ["Коагуляція", "Пролежень", "Гангрена", "Секвестр", "Інфаркт"], a: 3, exp: "Секвестр — це ділянка змертвілої тканини (найчастіше кісткової при остеомієліті), яка не піддається аутолізу, не заміщується сполучною тканиною і вільно розташовується серед живих тканин." },
+            { id: 4, q: "Гіперкаліємія призводить до:", options: ["Порушення нервово - м'язової збудливості", "Порушення інтервалу PQ", "Відчуття спраги", "Порушення діурезу", "Розвитку набряків"], a: 0, exp: "Підвищення рівня іонів калію в позаклітинній рідині знижує мембранний потенціал спокою, порушуючи нервово-м'язову збудливість і провідність міокарда." },
+            { id: 5, q: "Назвіть паренхіматозму білкову дистрофію:", options: ["Ліпідоз", "Фібриноїдне набухання", "Гіаліноз", "Зерниста", "Мукоїдне набухання"], a: 3, exp: "До паренхіматозних білкових дистрофій (диспротеїнозів) належать зерниста, гіаліново-крапельна, гідропічна та рогова дистрофії." },
+            { id: 6, q: "Зменшення об'єму органа має назву:", options: ["Атрофія", "Дистрофія", "Гіпертрофія", "Некроз", "Гіперплазія"], a: 0, exp: "Атрофія — це прижиттєве зменшення об'єму клітин, тканин та органів, що супроводжується зниженням або припиненням їх функції." },
+            { id: 7, q: "До чого приводить підвищення вмісту холестерину:", options: ["Вуглеводневої дистрофії", "Атрофії", "Ліпідозу", "Гіпертрофії", "Білкової дистрофії"], a: 2, exp: "Надлишок холестерину та його ефірів призводить до розвитку мезенхімальної жирової дистрофії — ліпідозу (зокрема при атеросклерозі)." },
+            { id: 8, q: "Жирова дистрофія печінки проявляється:", options: ["Порушенням кровообігу", "Нагромадженням жиру в гепатоцитах", "Некрозом печінки", "Жировими включеннями в мезенхімі", "Портальною гіпертензією"], a: 1, exp: "Стеатоз (жирова дистрофія) печінки є паренхіматозним ліпідозом, при якому краплі нейтрального жиру накопичуються в цитоплазмі гепатоцитів." },
+            { id: 9, q: "Назвіть мезенхімальну білкову дистрофію:", options: ["Гіаліно-крапельна", "Зерниста", "Рогова", "Гідропічна", "Аміоїдоз"], a: 4, exp: "До мезенхімальних (стромально-судинних) білкових дистрофій належать мукоїдне набухання, фібриноїдне набухання, гіаліноз та амілоїдоз." },
+            { id: 10, q: "У хворого права стопа чорного кольору, суха. Рекомендована ампутація. Назвіть вид некрозу", options: ["Суха гангрена", "Волога гангрена", "Трофічна виразка", "Пролежень", "Газова гангрена"], a: 0, exp: "Суха гангрена розвивається при порушенні артеріального кровопостачання в тканинах, бідних на вологу; тканини висихають, муміфікуються і набувають чорного кольору через утворення сульфіду заліза." },
+            { id: 11, q: "В біохімічну стадію алергічних реакцій виділяється біологічна активна речовина, яка має назву:", options: ["Адреналін", "Ацетилхолін", "Інтерлейкін", "Альбумін", "Гістамін"], a: 4, exp: "У патохімічну (біохімічну) стадію алергічних реакцій негайного типу з опасистих клітин (тучних клітин) та базофілів вивільняється гістамін." },
+            { id: 12, q: "Які клітини утворюють антитіла:", options: ["Т-лімфоцити", "Еритроцити", "В-лімфоцити", "Тромбоцити", "Моноцити"], a: 2, exp: "В-лімфоцити після антигенної стимуляції диференціюються в плазматичні клітини, які синтезують специфічні імуноглобуліни (антитіла)." },
+            { id: 13, q: "У хворого після приймання таблетки анальгіну розвинувся набряк Квінке. Найнебезпечнішим ускладненням такого набряку є:", options: ["Серцева недостатність", "Гіперсекреція слизу", "Розширення бронхів", "Набряк гортані", "Спастичні болі в животі"], a: 3, exp: "Ангіоневротичний набряк (набряк Квінке) у ділянці гортані становить пряму загрозу життю через швидкий розвиток асфіксії." },
+            { id: 14, q: "Яку назву має перша стадія алергічної реакції?", options: ["Аварійна", "Компенсації", "Імунологічна", "Патофізіологічна", "Біохімічна"], a: 2, exp: "Алергічна реакція проходить 3 послідовні стадії: 1) імунологічну, 2) патохімічну (біохімічну), 3) патофізіологічну (клінічних проявів)." },
+            { id: 15, q: "Первинна агаммаглобулінемія пов'язана з:", options: ["Гіперплазією тимуса", "Атрофією тимуса", "Синтезом антитіл", "Лімфопенією", "Гіпоплазією тимуса"], a: 3, exp: "Первинна агаммаглобулінемія (хвороба Брутона) супроводжується дефіцитом В-лімфоцитів (лімфопенією В-ланки) і відсутністю плазматичних клітин, що синтезують антитіла." },
+            { id: 16, q: "Речовини, антигенної природи, що викликають алергію, мають назву:", options: ["Імуноглобуліни", "Антитіла", "Віруси", "Бактерії", "Алергени"], a: 4, exp: "Алергени — це антигени або гаптени, здатні викликати сенсибілізацію організму та розвиток алергічної реакції." },
+            { id: 17, q: "Назвіть першу стадію фагоцитозу:", options: ["Хемотаксис", "Аглютинація", "Адгезія", "Перетравлювання", "Утворення антитіл"], a: 0, exp: "Стадії фагоцитозу: 1) хемотаксис (наближення фагоцита до об'єкта), 2) адгезія (прикріплення), 3) поглинання (ендоцитоз), 4) внутрішньоклітинне перетравлення." },
+            { id: 18, q: "Яка з клінічних форм алергії відноситься до алергічної реакції сповільненого типу?", options: ["Бронхіальна астма", "Відторгення трансплантату", "Алергічний нежить", "Кропив'янка", "Анафілактичний шок"], a: 1, exp: "Реакція відторгнення трансплантата (як і туберкулінова реакція та контактний дерматит) належить до IV типу гіперчутливості (сповільненого типу, опосередкованої Т-лімфоцитами)." },
+            { id: 19, q: "Периферичний орган імунної системи:", options: ["Сумка Фабриція", "Мигдалики", "Пейєрові бляшки", "Червоний кістковий мозок", "Вилочкова залоза"], a: 1, exp: "До периферичних органів імунної системи належать мигдалики, лімфатичні вузли, селезінка та лімфоїдна тканина слизових оболонок (зокрема пейєрові бляшки). Класичною відповіддю в цьому тесті є мигдалики." },
+            { id: 20, q: "Які зміни імунної реактивності приводять до розвитку алергії?", options: ["Гальумування Т-хелперія", "Підвищений тонус вегетативної нервової системи", "Гальмування Т-супресорів", "Гальмування Т-кіллерів", "Стрес"], a: 2, exp: "Зниження активності Т-супресорів призводить до неконтрольованої активації В-лімфоцитів та надмірного синтезу IgE, що запускає алергічні реакції." },
+            { id: 21, q: "До клітинних медіаторів запалення, що призводять до розвитку гарячки, сонливості належить:", options: ["Інтерлейкін - 1", "Гепарин", "Серотонін", "Гістамін", "Брадикінін"], a: 0, exp: "Інтерлейкін-1 (ІЛ-1) є головним ендогенним пірогеном, який діє на центр терморегуляції в гіпоталамусі, викликаючи гарячку та сонливість." },
+            { id: 22, q: "Назвіть морфологічний вид гнійного запалення:", options: ["Інфаркт", "Нитки фібрину", "Абсцес", "Аутоліз", "Склероз"], a: 2, exp: "Основними морфологічними формами гнійного запалення є абсцес (обмежене гнійне запалення), флегмона (розлите) та емпієма." },
+            { id: 23, q: "Назвіть фазу запальної реакції:", options: ["Ексудація", "Некробіоз", "Ауоліз", "Склероз", "Каріолізис"], a: 0, exp: "Запалення складається з трьох послідовних фаз: альтерації, ексудації та проліферації." },
+            { id: 24, q: "Назвіть вид запалення за складом ексудату:", options: ["Проліферативне", "Гранульоматозне", "Інтерстиціальне", "Серозне", "Альтеративне"], a: 3, exp: "Ексудативне запалення залежно від характеру ексудату поділяють на серозне, фібринозне, гнійне, гнильне, геморагічне, катаральне та змішане." },
+            { id: 25, q: "При продуктивному запаленні переважає:", options: ["Дистрофія", "Утворення інфільтратів", "Міграція лейкоцитів", "Ексудація", "Некроз"], a: 1, exp: "При продуктивному (проліферативному) запаленні переважає розмноження клітин (проліферація) з утворенням клітинних інфільтратів або гранульом." },
+            { id: 26, q: "Назвіть тип температурної кривої, якщо висока температура тримається на одному рівні:", options: ["Поворотна", "Інтерремітуюча", "Гектична", "Ремітуюча", "Постійна"], a: 4, exp: "Постійна гарячка (febris continua) характеризується стабільно високою температурою тіла, добові коливання якої не перевищують 1 °C." },
+            { id: 27, q: "На слизовій оболонці мигдалика виявляються білувато-сіруваті плівки, які щільно з'єднані з прилеглою тканиною. Який характер запалення має місце?", options: ["Крупозне", "Геморагічне", "Катаральне", "Дифтеритичне", "Серозне"], a: 3, exp: "Дифтеритичне фібринозне запалення розвивається на багатошаровому плоскому або перехідному епітелії, де фібринозна плівка глибоко пронизує тканину і важко відокремлюється з утворенням виразки." },
+            { id: 28, q: "Яка з перерахованих ознак запалення є місцевою:", options: ["Загальне підвищення температури", "Місцеве підвищення температури", "Зсув лейкоцитарної формули вліво", "Підвищення ШОЕ", "Лейкоцитоз"], a: 1, exp: "До 5 класичних місцевих ознак запалення належать: почервоніння (rubor), припухлість (tumor), місцеве підвищення температури (calor), біль (dolor) та порушення функції (functio laesa)." },
+            { id: 29, q: "На розтині хворого, який помер від дифузного перитоніту, в печінці виявлена порожнина діаметром 6 см., заповнена напіврідкими масами жовтувато-білого кольору і відмежована грануляційною тканиною. Вкажіть характер запалення?", options: ["Флегмона", "Карбункул", "Абсцес", "Форункул", "Емпієма"], a: 2, exp: "Абсцес — це вогнищеве гнійне запалення, що характеризується розплавленням тканин з утворенням порожнини, заповненої гноєм і відмежованої піогенною оболонкою (грануляційною тканиною)." },
+            { id: 30, q: "До загальних ознак запалення належить:", options: ["Почервоніння", "Зміна функції", "Припухлість", "Біль", "Лейкоцитоз"], a: 4, exp: "Загальними реакціями організму на запалення є гарячка, лейкоцитоз, прискорення ШОЕ, зміна білкового складу крові (поява С-реактивного білка)." },
+            { id: 31, q: "Яке з нижчепереліченого є ускладненням венозної гіперемії:", options: ["Тромбоз", "Почервоніння", "Блідість", "Крововилив у тканину", "Посилення обміну речовин"], a: 3, exp: "При венозній гіперемії підвищується гідростатичний тиск у капілярах і венулах та зростає проникність судинної стінки, що призводить до набряку та діапедезних крововиливів у тканину (а також може сприяти тромбозу)." },
+            { id: 32, q: "Під час дорожньо-транспортної пригоди водій отримав поранення в шию розбитим склом, кровотеча була невелика, але через декільна хвилин потерпілий помер при явищах гострої задишки. Який патологічний процес розвинувся у постраждалого?", options: ["Тромбоемболія легеневої артерії", "Больовий шок", "Газова гангрена", "Повітряна емболія", "Постгеморагічна анемія"], a: 3, exp: "При пораненні великих вен шиї, які не спадаються завдяки фасціям і мають від'ємний тиск на вдиху, повітря засмоктується в кровотік, викликаючи смертельну повітряну емболію правого серця та легеневої артерії." },
+            { id: 33, q: "Артеріальна гіперемія виникає внаслідок:", options: ["Зупинки кровоточу", "Посиленого притоку крові", "Зменшення притоку крові", "Затруднення відтоку крові", "Збільшення відтоку крові"], a: 1, exp: "Артеріальна гіперемія — це збільшення кровонаповнення органа або тканини внаслідок посиленого притоку артеріальної крові по розширених артеріолах." },
+            { id: 34, q: "Тромбоз - це:", options: ["Прижиттєве згортання у навколосерцевій сумці", "Посмертне згортання крові у порожнині серця", "Прижиттєве згортання крові за межами судин", "Прижиттєве згортання крові у просвіті судин", "Посмертне згортання крові у просвіті судин"], a: 3, exp: "Тромбоз — це прижиттєве згортання крові в просвіті кровоносної судини або порожнинах серця з утворенням тромбу." },
+            { id: 35, q: "Ціаноз - характерна ознака:", options: ["Ішемії", "Венозної гіперемії", "Артераільної гіперемії", "Стазу", "Емболії"], a: 1, exp: "При венозній гіперемії уповільнюється кровотік, тканини забирають більше кисню, і в крові накопичується відновлений гемоглобін, що надає шкірі та слизовим синюшного відтінку (ціанозу)." },
+            { id: 36, q: "Ущільнення органів при венозному повнокрів'ї обумовлене:", options: ["Анемією", "Атрофією", "Некрозом", "Гіпоксією", "Набряком"], a: 4, exp: "При гострому венозному повнокрів'ї органи збільшуються та ущільнюються внаслідок переповнення судин кров'ю та вираженого набряку строми (при хронічному приєднується склероз)." },
+            { id: 37, q: "Чим небезпечний для головного мозку швидкий перерозподіл крові до внутрішніх органів?", options: ["Стазом крові у судинах мозку", "Ішемією мозку", "Тромбоз судин мозку", "Крововиливом у мозок", "Гіперемією мозку"], a: 1, exp: "Різкий відтік крові до депо черевної порожнини (наприклад, після швидкого випускання асцитичної рідини) викликає гостре недокрів'я (ішемію) головного мозку." },
+            { id: 38, q: "Який ймовірний наслідок ішемії органу?", options: ["Некроз", "Гіперемія", "Посилення обміну речовин", "Крововилив у тканину", "Ціаноз"], a: 0, exp: "Тривала або гостра повна ішемія призводить до гіпоксії та загибелі тканини — ішемічного некрозу (інфаркту)." },
+            { id: 39, q: "Розвитку інфаркту сприяють:", options: ["Гіперплазія щитоподібної залози", "Печінкова недостатність", "Гіпотрофія кістквого мозку", "Серцева недостатність", "Ниркова недостатність"], a: 3, exp: "Серцева недостатність погіршує загальну гемодинаміку та колатеральний кровообіг, що сприяє виникненню інфарктів при закупорці судин." },
+            { id: 40, q: "Венозний застій на нижніх кінцівках спостерігається при:", options: ["Вогнестрільних пораненнях", "Накладанні медичних банок", "Утворенні колатералей", "Стисканні пухлинною", "Паралічі судиннозвужуючих нервів"], a: 3, exp: "Обтураційна або компресійна венозна гіперемія виникає при механічному стисканні великих вен (наприклад, клубових або нижньої порожнистої вени) пухлиною." },
+            { id: 41, q: "Яку назву має кисневе голодування?", options: ["Атрофія", "Гіперволемія", "Анемія", "Гіпоксія", "Ацидоз"], a: 3, exp: "Гіпоксія — це типовий патологічний процес, що виникає внаслідок недостатнього постачання тканин киснем або порушення його утилізації в клітинах." },
+            { id: 42, q: "Причиною циркуляторної гіпоксії може бути:", options: ["Місцеві розлади кровопостачання", "Пригнічення функції червоного кісткового мозку", "Зниження парціального тиску кисню", "Дихальна недостатність", "Гемічні отрути"], a: 0, exp: "Циркуляторна (серцево-судинна) гіпоксія розвивається при загальних або місцевих розладах кровообігу (ішемія, венозний застій, серцева недостатність)." },
+            { id: 43, q: "До чого приводять невеликі, часті, тривалі кровотечі?", options: ["Пошкодження судин", "Повнокрів’я", "Смерті", "Анемії", "Ішемії"], a: 3, exp: "Повторювані невеликі крововтрати виснажують запаси заліза в організмі, що призводить до розвитку хронічної постгеморагічної залізодефіцитної анемії." },
+            { id: 44, q: "Зниження парціального тиску у вдихуваному повітрі називають:", options: ["Токсична гіпоксія", "Циркуляторна гіпоксія", "Гемічна гіпоксія", "Тканинна гіпоксія", "Гіпоксична гіпоксія"], a: 4, exp: "Екзогенна (гіпоксична) гіпоксія виникає при зниженні парціального тиску кисню у вдихуваному повітрі (наприклад, у горах чи погано вентильованих приміщеннях)." },
+            { id: 45, q: "Спадкові метгемоглобінемії зумовлені:", options: ["Параамінобензойною кислотою", "Синтезом аномального гемоглобіну", "Перманганатами", "Нітритами", "Новокаїном"], a: 1, exp: "Спадкові метгемоглобінемії виникають унаслідок генетичних дефектів ферменту метгемоглобінредуктази або синтезу аномального гемоглобіну (Hb M)." },
+            { id: 46, q: "Анемічна форма гемічної гіпоксії обумовлена:", options: ["Пригніченням функції червоного кісткового мозку", "Гемічними отрутами", "Зниженням швидкості кровотоку", "Порушенням утилізації кисню", "Дихальною недостатністю"], a: 0, exp: "Анемічний тип гемічної гіпоксії пов'язаний зі зменшенням кількості еритроцитів та гемоглобіну в крові, зокрема при пригніченні еритропоезу в червоному кістковому мозку." },
+            { id: 47, q: "У шахтах кисень може бути витіснений:", options: ["Чадним газом", "Метаном", "Оксидом азоту", "Аміносполуками", "Вуглекислим газом"], a: 1, exp: "У вугільних шахтах виділяється рудниковий газ (метан), який знижує об'ємну частку кисню в повітрі та викликає гіпоксичну гіпоксію." },
+            { id: 48, q: "Яке зменшення об’єму циркулюючої крові є смертельним?", options: ["10%", "Понад 50%", "40%", "30%", "20%"], a: 1, exp: "Швидка втрата понад 50% об'єму циркулюючої крові (ОЦК) призводить до незворотного геморагічного шоку та смерті." },
+            { id: 49, q: "Який з компенсаторних механізмів при крововтраті є віддаленим?", options: ["Вихід крові з депо", "Переміщення крові у кров’яне русло", "Тахікардія", "Збільшення кількості еритроцитів", "Збільшення кількості альдестерону"], a: 3, exp: "Активація еритропоезу в кістковому мозку під дією еритропоетину потребує кількох днів, тому збільшення кількості еритроцитів є віддаленим компенсаторним механізмом." },
+            { id: 50, q: "При гістотоксичній гіпоксії:", options: ["Розвивається гіпоксемія", "Зменшується кількість гемоглобіну в крові", "Зменшується вміст активного гемоглобіну", "Тканини не здатні утилізувати кисень", "Знижується швидкість кровотоку"], a: 3, exp: "При гістотоксичній (тканинній) гіпоксії (наприклад, при отруєнні ціанідами) доставка кисню до клітин не порушена, але блокуються ферменти дихального ланцюга мітохондрій, і тканини не здатні утилізувати кисень." },
+            { id: 51, q: "Назвіть першу стадію хвороби:", options: ["Завершення", "Наслідок", "Розпалу", "Продромальна", "Латентна"], a: 4, exp: "Періоди хвороби: 1) латентний (інкубаційний при інфекціях), 2) продромальний, 3) розпалу хвороби, 4) завершення хвороби." },
+            { id: 52, q: "Як називають вчення про причини захворювання:", options: ["Синдром", "Симптом", "Патогенез", "Етіологія", "Нозологія"], a: 3, exp: "Етіологія — це розділ загальної патології та медицини, що вивчає причини та умови виникнення хвороб." },
+            { id: 53, q: "Яким може бути завершення хвороби:", options: ["Дія патогенного фактора", "Видужання", "Нечіткі ознаки", "Поява проявів", "Властиві симптоми"], a: 1, exp: "Основними варіантами завершення хвороби є повне або неповне видужання, ремісія, рецидив, перехід у хронічну форму або смерть." },
+            { id: 54, q: "До сприяючих умов виникнення хвороби належить:", options: ["Заняття фізкультурою", "Дбайливий догляд", "Повноцінне харчування", "Видовий імунітет", "Дитячий або старечий вік"], a: 4, exp: "Незрілість захисних систем у дитячому віці та їх вікове згасання у старечому віці є внутрішніми умовами, що сприяють виникненню захворювань." },
+            { id: 55, q: "Назвіть внутрішні етіологічні фактори:", options: ["Хімічні", "Спадковість", "Фізичні", "Механічні", "Біологічні"], a: 1, exp: "Спадковість, конституція, вік та стать належать до ендогенних (внутрішніх) факторів виникнення патології." },
+            { id: 56, q: "Як називають прояв хвороби:", options: ["Синдром", "Ремісія", "Рецидив", "Симптом", "Дистрофія"], a: 3, exp: "Симптом — це окрема ознака, прояв хвороби або патологічного стану." },
+            { id: 57, q: "Загострення хвороби носить назву:", options: ["Симптом", "Завершення", "Синдром", "Рецидив", "Ремісія"], a: 3, exp: "Рецидив — це повторний прояв (повернення або загострення) хвороби після періоду уявного видужання чи ремісії." },
+            { id: 58, q: "Патологічний процес - це:", options: ["Початок хвороби", "Завершення хвороби", "Наслідок хвороби", "Послідовність реакцій", "Зміни на рівні організму"], a: 3, exp: "Патологічний процес — це закономірна послідовність місцевих і загальних реакцій організму на дію патогенного чинника." },
+            { id: 59, q: "Зникнення проявів хвороби при хронічному захворюванні називають:", options: ["Продром", "Симптом", "Рецидив", "Синдром", "Ремісія"], a: 4, exp: "Ремісія — це період перебігу хронічної хвороби, що характеризується тимчасовим ослабленням або зникненням її клінічних симптомів." },
+            { id: 60, q: "Як називають розділ нозології, що вивчає механізм розвитку хвороби:", options: ["Етіологія", "Рецидив", "Атрофія", "Ремісія", "Патогенез"], a: 4, exp: "Патогенез — це вчення про механізми виникнення, розвитку, перебігу та завершення хвороби." },
+            { id: 61, q: "Який ріст доброякісних пухлин?", options: ["Анаплазія", "Експансивний", "Інвазивний", "Швидкий", "Інфільтруючий"], a: 1, exp: "Доброякісні пухлини характеризуються експансивним ростом: вони ростуть повільно, розсуваючи навколишні тканини, та зазвичай мають капсулу." },
+            { id: 62, q: "Назвіть злоякісну пухлину епітеліальної тканини:", options: ["Ліпома", "Гемангіома", "Саркома", "Рак", "Аденома"], a: 3, exp: "Рак (карцинома) — це злоякісна пухлина, що розвивається з епітеліальної тканини (на відміну від саркоми — злоякісної пухлини мезенхімального походження)." },
+            { id: 63, q: "Чим викликається рак шийки матки?", options: ["Дією високих температур", "Іонізуючим випромінюванням", "Хімічними канцерогенами", "Ультрафіолетовими променями", "Біологічними агентами"], a: 4, exp: "Провідну роль у розвитку раку шийки матки відіграють біологічні канцерогени — онкогенні штами вірусу папіломи людини (ВПЛ 16, 18 типів)." },
+            { id: 64, q: "Який вплив пухлини на навколишні органи?", options: ["Зміна структури", "Пряме пошкодження", "Кахексія", "Зміна функції", "Атрофія"], a: 4, exp: "Зростаюча пухлина здавлює навколишні тканини та судини, що призводить до їх атрофії від тиску (місцевий вплив)." },
+            { id: 65, q: "В чому полягає безмежність росту пухлин?", options: ["Швидкості поділу", "Проліферації атипових клітин", "Швидкості росту", "Невичерпні ресурси поділу", "Генній мутації"], a: 3, exp: "Пухлинні клітини втрачають ліміт Хейфліка (завдяки активності теломерази) і набувають здатності до безмежного поділу — імморталізації." },
+            { id: 66, q: "З яких тканин розвиваються папіломи?", options: ["Строми органів", "Залозистого епітелію", "Фіброзної тканини", "Плоского багатошарового епітелію", "Пігментної тканини"], a: 3, exp: "Папілома — це доброякісна органонеспецифічна пухлина, що розвивається з багатошарового плоского або перехідного епітелію." },
+            { id: 67, q: "Який ріст мають злоякісні пухлини?", options: ["Повільний", "Експансивний", "Інфільтруючий", "Анаплазія", "Атиповий"], a: 2, exp: "Злоякісним пухлинам властивий інфільтруючий (інвазивний) ріст — вони проростають у навколишні тканини, судини та нерви, руйнуючи їх." },
+            { id: 68, q: "Як називається ріст пухлини в просвіт органу?", options: ["Ендофітний", "Експансивний", "Інвазивний", "Інфільтруючий", "Екзофітний"], a: 4, exp: "Екзофітний ріст — це ріст пухлини в просвіт порожнистого органа (шлунка, кишки, бронха), тоді як ендофітний — у товщу стінки органа." },
+            { id: 69, q: "Як назвати метастазування злоякісних пухлин шляхом імплантації?", options: ["Контактне", "Периневральне", "Метаплазія", "Лімфогенне", "Гематогенне"], a: 0, exp: "Імплантаційне (контактне) метастазування відбувається при безпосередньому перенесенні пухлинних клітин по серозних оболонках (плеврі, очеревині) або при контакті сусідніх органів." },
+            { id: 70, q: "Як називається доброякісна пухлина залозистого епітелію?", options: ["Ліпома", "Аденома", "Гемангіома", "Саркома", "Рак"], a: 1, exp: "Аденома — доброякісна пухлина, що походить із залозистого епітелію різних органів (щитоподібної залози, молочної залози, шлунка тощо)." },
+            { id: 71, q: "Якою за колірним показником є постгеморагічна анемія?", options: ["0,8-1,1", "Більше 1,1", "0,2-0,4", "0,6-0,8", "0,4-0,6"], a: 0, exp: "Гостра постгеморагічна анемія є нормохромною, тому колірний показник залишається в межах норми (0,8–1,1)." },
+            { id: 72, q: "До чого приводять невеликі, часті, тривалі кровотечі?", options: ["Пошкодження судин", "Ішемії", "Смерті", "Повнокрів’я", "Анемії"], a: 4, exp: "Постійні невеликі крововтрати призводять до виснаження депо заліза та розвитку залізодефіцитної анемії." },
+            { id: 73, q: "При чому зустрічається еозинофілія?", options: ["Алергії", "Розлади кровообігу", "Гостре запалення", "Хронічне запалення", "Порушення трофіки"], a: 0, exp: "Еозинофілія (збільшення кількості еозинофілів у крові) є характерною ознакою алергічних реакцій та гельмінтозів." },
+            { id: 74, q: "При нормохромній анемії колірний показник дорівнює:", options: ["0,4-0,6", "Більше 1,1", "0,6-0,8", "0,8-1,1", "0,2-0,4"], a: 3, exp: "Нормальний колірний показник становить 0,8–1,1 (або 0,85–1,05). Показник нижче 0,8 свідчить про гіпохромію, вище 1,1 — про гіперхромію." },
+            { id: 75, q: "Як називається збільшення об’єму крові?", options: ["Гіповолемія", "Нормоволемія", "Поліцитемія", "Олігоцитемія", "Гіперволемія"], a: 4, exp: "Гіперволемія — це збільшення загального об'єму циркулюючої крові в судинному руслі." },
+            { id: 76, q: "Яка з перерахованих гемолітичних анемій є спадковою?", options: ["Гемоглобінопатія", "Механічна", "Токсична", "Внаслідок крововтрати", "Імунологічна"], a: 0, exp: "До спадкових гемолітичних анемій належать мембранопатії (хвороба Мінковського-Шоффара), ферментопатії та гемоглобінопатії (серпоподібноклітинна анемія, таласемія)." },
+            { id: 77, q: "Хронічна постгеморагічна анемія супроводжується:", options: ["Якісними змінами еритроцитів", "Колірний показник не змінюється", "Підвищеним колірним показником", "Підвищенням запасів заліза", "Зниженим колірним показником"], a: 4, exp: "Через дефіцит заліза порушується синтез гемоглобіну, тому хронічна постгеморагічна анемія є гіпохромною (колірний показник < 0,8)." },
+            { id: 78, q: "Анемія це:", options: ["Зменшення кількості гемоглобіну", "Збільшення кількості гемоглобіну", "Збільшення кількості еритроцитів", "Зменшення об’єму плазми", "Збільшення кількості тромбоцитів"], a: 0, exp: "Анемія — це клініко-гематологічний синдром, що характеризується зменшенням вмісту гемоглобіну (і зазвичай еритроцитів) в одиниці об'єму крові." },
+            { id: 79, q: "Переважання процесу руйнування еритроцитів над їх утворенням це анемія:", options: ["Дизрегуляторна", "Гемолітична", "Гіпопластична", "Постгеморагічна", "Дефіцитна"], a: 1, exp: "Гемолітичні анемії виникають унаслідок посиленого руйнування (гемолізу) еритроцитів, коли швидкість їх загибелі перевищує регенераторні можливості кісткового мозку." },
+            { id: 80, q: "Яке зменшення об’єму циркулюючої крові є смертельним?", options: ["Понад 50%", "40%", "20%", "30%", "10%"], a: 0, exp: "Гостра крововтрата понад 50% ОЦК є несумісною з життям через критичне падіння артеріального тиску та гіпоксію мозку і міокарда." },
+            { id: 81, q: "Що називають терміном «Панцитопенія»?", options: ["Алейкемія, анемія, тромбоцитопенія", "Лейкоцитоз", "Анемія", "Тромбоцитопенія", "Лейкопенія"], a: 0, exp: "Панцитопенія — це одночасне зниження в периферичній крові кількості всіх трьох ростків кровотворення: еритроцитів (анемія), лейкоцитів (лейкопенія/алейкемія) та тромбоцитів (тромбоцитопенія)." },
+            { id: 82, q: "Як називають співвідношення різних форм лейкоцитів?", options: ["Фізіологічний лейкоцитоз", "Мієлограма", "Абсолютний лейкоцитоз", "Гемограма", "Лейкограма"], a: 4, exp: "Лейкограма (лейкоцитарна формула) — це відсоткове співвідношення окремих видів лейкоцитів у мазку периферичної крові." },
+            { id: 83, q: "Перехід хронічної лейкемії в термінальну стадію супроводжується появою:", options: ["Лімфобластів", "Попередників нейтрофілів", "Попередників еозинофілів", "Монобластів", "Мегалобластів"], a: 0, exp: "Термінальна стадія хронічної лейкемії (бластний криз) характеризується появою в крові великої кількості незрілих бластних клітин (зокрема лімфобластів або мієлобластів)." },
+            { id: 84, q: "Збільшення кількості нейтрофілів це:", options: ["Нейтрофільоз", "Моноцитоз", "Еозинофілія", "Лейкоцитоз", "Лімфоцитоз"], a: 0, exp: "Нейтрофільоз (нейтрофілія) — збільшення абсолютної або відносної кількості нейтрофільних гранулоцитів у крові, типове для гострих гнійних інфекцій." },
+            { id: 85, q: "При якому захворюванні виникає лімфоцитоз?", options: ["Бронхіальна астма", "Кір", "Аскаридоз", "Ревматизм", "Мієлолейкоз"], a: 1, exp: "Лімфоцитоз характерний для вірусних інфекцій (кір, краснуха, вірусний гепатит, інфекційний мононуклеоз), туберкульозу та лімфолейкозу." },
+            { id: 86, q: "Нейтропенія це:", options: ["Збільшення лейкоцитів", "Нормальна кількість", "Зменшення нейтрофілів", "Зменшення лейкоцитів", "Збільшення нейтрофілів"], a: 2, exp: "Нейтропенія — це зниження кількості нейтрофілів у крові нижче норми, що різко знижує протибактеріальний імунітет." },
+            { id: 87, q: "Яку назву має пухлина, що виникає з кровотворних клітин?", options: ["Лейкемія", "Бластома", "Фіброма", "Аденома", "Саркома"], a: 0, exp: "Лейкемія (лейкоз) — це злоякісна пухлина кровотворної тканини з первинним ураженням кісткового мозку." },
+            { id: 88, q: "Назвіть причини пригнічення лейкопоезу:", options: ["Іонізуючі випромінювання", "Глистні інвазії", "Гемофілія", "Бронхіальна астма", "Сифіліс"], a: 0, exp: "Іонізуюче випромінювання, цитостатики та токсичні речовини (бензол) пригнічують мітотичну активність клітин кісткового мозку, викликаючи лейкопенію." },
+            { id: 89, q: "Які клітини нагромаджуються при гострій лейкемії?", options: ["III, IV класу", "I, II класу", "IV-V класу", "II, III класу", "II-IV класу"], a: 1, exp: "При гострій лейкемії субстрат пухлини становлять незрілі бластні клітини I–III (переважно I–II) класів кровотворення, які втратили здатність до диференціювання." },
+            { id: 90, q: "Для якого виду лейкемії характерний лейкемічний провал?", options: ["Хронічного", "Алейкемічного", "Гострого", "Мієлоцитарного", "Лейкемічного"], a: 2, exp: "Лейкемічний провал (hiatus leucaemicus) — наявність у крові великої кількості бластних клітин та поодиноких зрілих лейкоцитів за повної відсутності проміжних форм — патогномонічна ознака гострої лейкемії." },
+            { id: 91, q: "Дайте визначення поліневропатії:", options: ["Запалення сірої речовини головного мозку", "Ураження вегетативної нервової системи", "Запалення білої речовини головного мозку", "Запалення оболонок спинного мозку", "Запалення головного мозку"], a: 1, exp: "Поліневропатія — множинне ураження периферичних (соматичних та вегетативних) нервів; серед запропонованих варіантів тесту правильною є відповідь «Ураження вегетативної нервової системи» (інші варіанти описують енцефаліт або менінгіт)." },
+            { id: 92, q: "У потерпілого в аварії відмічаються відсутні колінні рефлекси на обох ногах. Це пов'язано з ураженням:", options: ["Спинного мозку", "Базальних ядер", "Довгастого мозку", "Кори головного мозку", "Мозочка"], a: 0, exp: "Дуга колінного рефлексу замикається на рівні поперекових сегментів (L2–L4) спинного мозку; їх ушкодження призводить до арефлексії нижніх кінцівок." },
+            { id: 93, q: "При ушкодженні рухових нейронів спинного мозку та рухових нервів виникає:", options: ["Центральний параліч", "Синдром паркінсонізму", "Периферичний параліч", "Гіперкінетичний синдром", "Парез"], a: 2, exp: "Ураження периферичного мотонейрона (передніх рогів спинного мозку або рухових волокон периферичних нервів) викликає периферичний (в'ялий) параліч з атонією, арефлексією та атрофією м'язів." },
+            { id: 94, q: "Як називається процес, що розвивається після денервації?", options: ["Радикулопатія", "Нейрогенна дистрофія", "Вегетативна дистонія", "Психовегетативний синдром", "Поліневропатія"], a: 1, exp: "Втрата нервово-трофічного впливу після перерізання або ушкодження нерва (денервації) призводить до розвитку нейрогенної дистрофії та атрофії тканин." },
+            { id: 95, q: "Радикулопатія виникає при ураженні:", options: ["Нейронів задніх рогів", "Змішаних нервів", "Нейронів бокових рогів", "Нервових сплетень", "Передніх корінців"], a: 4, exp: "Радикулопатія (корінцевий синдром) розвивається при здавленні або запаленні корінців спинного мозку (передніх рухових або задніх чутливих)." },
+            { id: 96, q: "При ураженні рецепторів, периферичних нервів, задніх корінців спинного мозку відбувається розвиток відсутності чутливості, що має назву:", options: ["Гіпестезія", "Гіперестезія", "Анестезія", "Атаксія", "Амнезія"], a: 2, exp: "Анестезія — це повна втрата одного або всіх видів чутливості внаслідок порушення проведення нервових імпульсів." },
+            { id: 97, q: "Біль, що виникає після ампутації кінцівки, коли «болить» кінцівка, якої вже немає, має назву:", options: ["Фантомний", "Невралгія", "Гіперестезія", "Таламічний", "Каузалгія"], a: 0, exp: "Фантомний біль пов'язаний із формуванням патологічної домінанти та вогнищ збудження в корі головного мозку і таламусі в зоні представництва ампутованої кінцівки." },
+            { id: 98, q: "Виберіть синдром, що характеризує розлади рухової функції:", options: ["Гіпертензія", "Параліч", "Амнезія", "Анестезія", "Каузалгія"], a: 1, exp: "Параліч (плегія) — це повна відсутність довільних рухів унаслідок ураження рухових центрів або провідних шляхів нервової системи." },
+            { id: 99, q: "Сильний, пекучий, нестерпний біль, що виникає через ушкодження великих соматичних нервів (неповне перетинання нерва), має назву:", options: ["Невралгія", "Каузалгія", "Фантомний", "Таламічний", "Гіперестезія"], a: 1, exp: "Каузалгія — інтенсивний пекучий біль, що супроводжується вегетативно-трофічними розладами і виникає при частковому пошкодженні великих нервових стовбурів (серединного, сідничного)." },
+            { id: 100, q: "Неприємне сенсорне й емоційне відчуття, пов'язане з загрозою або ушкодженням тканин та інформує про небезпеку, має назву:", options: ["Атаксія", "Анестезія", "Гіперестезія", "Біль", "Амнезія"], a: 3, exp: "Біль — це захисний психофізіологічний сигнал організму, що виникає при дії ушкоджуючих подразників на ноцицептори." },
+            { id: 101, q: "Як називається задня частка гіпофізу?", options: ["Аденогіпофіз", "Шишкоподібне тіло", "Нейрогіпофіз", "Проміжна", "Залоза дитячого віку"], a: 2, exp: "Задня частка гіпофіза називається нейрогіпофізом; у ній накопичуються та виділяються в кров вазопресин (АДГ) та окситоцин, синтезовані в гіпоталамусі." },
+            { id: 102, q: "До чого приводить прогресування діабетичної ретинопатії?", options: ["Втрати зору", "Помутніння кришталика", "Аневризми вен сітківки", "Косоокості", "Кровотеч"], a: 0, exp: "Діабетична мікроангіопатія судин сітківки (ретинопатія) викликає крововиливи, набряк та відшарування сітківки, що призводить до сліпоти (втрати зору)." },
+            { id: 103, q: "У поліклініку звернувся чоловік 40 років зі скаргами на швидку втомлюваність, часте сечовипускання, спрагу, підвищений апетит. Рівень глюкози крові 9 ммоль/л. Це характерно для:", options: ["Цукрового діабету", "Синдрому Іценка-Кушинга", "Тиреотоксикозу", "Акромегалії", "Хвороби Іценка-Кушинга"], a: 0, exp: "Класична тріада симптомів (поліурія, полідипсія, поліфагія) у поєднанні з гіперглікемією (9 ммоль/л при нормі до 5,5) є ознакою цукрового діабету." },
+            { id: 104, q: "Внаслідок чого виникають мікроангіопатії при цукровому діабеті?", options: ["Гіалінозу", "Ліпідозу", "Гіпоглікемії", "Атеросклерозу", "Амілоїдозу"], a: 0, exp: "При цукровому діабеті відбувається глікозилювання білків базальної мембрани капілярів та артеріол із розвитком плазморагії та судинного гіалінозу." },
+            { id: 105, q: "Який гормон впливає на ріст тіла дитини?", options: ["Соматотропний", "Тиреотропний", "Адренокортикотропний", "Гонадотропний", "Адреналін"], a: 0, exp: "Соматотропний гормон (СТГ, гормон росту) передньої частки гіпофіза стимулює синтез білка та ріст кісток і м'яких тканин у дитинстві." },
+            { id: 106, q: "Які судини пошкоджуються найчастіше при діабетичній мікроангіопатії?", options: ["Коронарні", "Нижніх кінцівок", "Нирок", "Травного каналу", "Головного мозку"], a: 2, exp: "Найбільш клінічно значущою при цукровому діабеті є діабетична мікроангіопатія судин нирок (діабетичний гломерулосклероз — синдром Кімельстіла-Вільсона) та сітківки ока." },
+            { id: 107, q: "Гормон передньої частки гіпофізу?", options: ["Тиреотропний", "Адреналін", "Тироксин", "Трийодтиронін", "Серотонін"], a: 0, exp: "До тропних гормонів аденогіпофіза (передньої частки) належать тиреотропний (ТТГ), адренокортикотропний (АКТГ), соматотропний (СТГ), фолікулостимулюючий, лютеїнізуючий гормони та пролактин." },
+            { id: 108, q: "Гормон задньої частки гіпофізу?", options: ["Окситоцин", "Тироксин", "Тиреотропний", "Адреналін", "Соматотропний"], a: 0, exp: "Із задньої частки гіпофіза (нейрогіпофіза) у кров надходять два гормони: окситоцин та антидіуретичний гормон (вазопресин)." },
+            { id: 109, q: "Який термін вживають при підвищенні вмісту глюкози в крові?", options: ["Гіперглікемія", "Тиреотоксичний криз", "Гіперпротеїнемія", "Глюкозурія", "Гіпоглікемія"], a: 0, exp: "Гіперглікемія — підвищення концентрації глюкози в крові понад 5,5–6,1 ммоль/л." },
+            { id: 110, q: "Гіпофункція нейрогіпофізу приводить до зменшення секреції:", options: ["Тироксину", "Кортизолу", "Соматотропного гормону", "Антидіуретичного гормону", "Інсуліну"], a: 3, exp: "Дефіцит антидіуретичного гормону (вазопресину) при ураженні гіпоталамо-гіпофізарної системи призводить до розвитку нецукрового діабету." },
+            { id: 111, q: "У хворих на тиреотоксикоз частота серцевих скорочень:", options: ["Не змінюється", "Не визначається", "В межах норми", "Зменшується", "Збільшується"], a: 4, exp: "Надлишок тиреоїдних гормонів підвищує чутливість міокарда до катехоламінів, що викликає стійку тахікардію (збільшення ЧСС)." },
+            { id: 112, q: "Чоловічий статевий гормон наднирників має назву:", options: ["Тестостерон", "Норадреналін", "Альдостерон", "Адреналін", "Прогестерон"], a: 0, exp: "Сітчаста зона кори наднирників продукує статеві гормони (андрогени, зокрема дегідроепіандростерон і тестостерон, та естрогени)." },
+            { id: 113, q: "Гормон прищитоподібних залоз:", options: ["Вазопресин", "Інсулін", "Паратгормон", "Адреналін", "Тироксин"], a: 2, exp: "Паратгормон (паратирин) регулює фосфорно-кальцієвий обмін, підвищуючи рівень кальцію в крові шляхом вимивання його з кісток та посилення реабсорбції в нирках." },
+            { id: 114, q: "При обстеженні хворого 45 років виявлено збільшення основного обміну на 100%, пульс 120 ударів за 1 хв., температура тіла 37,8°С, маса тіла 55 кг, хворий неспокійний і дратівливий. Ці симптоми характерні для:", options: ["Акромегалії", "Цукрового діабету", "Мікседеми", "Хвороби Аддісона", "Тиреотоксикозу"], a: 4, exp: "Різке підвищення основного обміну, схуднення, тахікардія, субфебрилітет і збудливість ЦНС є класичною клінічною картиною тиреотоксикозу (дифузного токсичного зобу)." },
+            { id: 115, q: "Які зміни гістологічної будови щитовидної залози при тиреотоксикозі?", options: ["Утворюються ворсинки", "Деструкція фолікулів", "Утворення кіст", "Зменшення фолікулів", "Фолікули збільшуються"], a: 0, exp: "При дифузному токсичному зобі тиреоїдний епітелій стає високим циліндричним і проліферує з утворенням сосочків (ворсинок) у просвіт фолікулів, а колоїд стає рідким і вакуолізованим." },
+            { id: 116, q: "Що відноситься до кіркової речовини наднирників?", options: ["Фолікули", "Клубочкова зона", "Хвіст", "Аденогіпофіз", "Шишкоподібне тіло"], a: 1, exp: "Кіркова речовина наднирників складається з трьох зон: клубочкової (мінералокортикоїди), пучкової (глюкокортикоїди) та сітчастої (статеві гормони)." },
+            { id: 117, q: "Гормон кори наднирників:", options: ["Глюкокортикоїди", "Тироксин", "Адреналін", "Інсулін", "Прогестерон"], a: 0, exp: "Глюкокортикоїди (кортизол, кортикостерон) синтезуються пучковою зоною кори наднирників, тоді як адреналін — мозковою речовиною." },
+            { id: 118, q: "В етіології ендемічного зобу головна роль належить:", options: ["Дефіциту білка", "Дефіциту вітаміну А", "Дефіциту йоду", "Хронічним запальним процесам", "Інтоксикаціям"], a: 2, exp: "Ендемічний зоб виникає в географічних регіонах із низьким вмістом йоду у воді та ґрунті, що призводить до компенсаторної гіперплазії щитоподібної залози." },
+            { id: 119, q: "У хворого на мікседему температура тіла:", options: ["Підвищується", "Гектична", "Постійно висока", "Знижується", "Не змінюється"], a: 3, exp: "При гіпотиреозі (мікседемі) основний обмін і теплопродукція різко знижуються, тому у хворих спостерігається гіпотермія (зниження температури тіла) та мерзлякуватість." },
+            { id: 120, q: "Яку назву має пухлина з хромафінних клітин мозкового шару наднирників?", options: ["Мікседема", "Хвороба Аддісона", "Феохромоцитома", "Кортикостерома", "Базедова хвороба"], a: 2, exp: "Феохромоцитома — гормонально активна пухлина мозкового шару наднирників, яка продукує надлишок катехоламінів (адреналіну, норадреналіну), викликаючи кризову артеріальну гіпертензію." },
+            { id: 121, q: "В транзиторну стадію гіпертонічної хвороби артеріальний тиск такий:", options: ["Короткочасно підвищений", "Критичний", "Оптимальний", "Знижений", "Нормальний"], a: 0, exp: "Доклінічна (транзиторна) стадія гіпертонічної хвороби характеризується періодичним, короткочасним підвищенням АТ та спазмом артеріол." },
+            { id: 122, q: "Назвіть клініко-морфологічну форму ревматизму, при якому поєднується ендо-, міо- і перикардит:", options: ["Панкардит", "Еритематозна", "Нодозна", "Суглобова", "Церебральна"], a: 0, exp: "Одночасне ревматичне ураження всіх трьох оболонок серця (ендокарда, міокарда та перикарда) називається ревматичним панкардитом." },
+            { id: 123, q: "Яку назву має церебральна форма ревматизму, яка частіше зустрічається у дітей?", options: ["Кардіо-васкулярна", "Суглобова", "Нодозна", "Еритематозна", "Мала хорея"], a: 4, exp: "Мала хорея (хорея Сиденгама) — церебральна форма ревматизму у дітей, зумовлена ревматичним васкулітом судин головного мозку та ураженням стріопалідарної системи." },
+            { id: 124, q: "Назвіть завершальну стадію ревматизму:", options: ["Некроз", "Склероз", "Фібриноїдне набухання", "Гранульоматоз", "Мукоїдне набухання"], a: 1, exp: "Системна дезорганізація сполучної тканини при ревматизмі проходить 4 стадії: мукоїдне набухання, фібриноїдне набухання, гранульоматоз (гранульоми Ашоффа-Талалаєва) та склероз." },
+            { id: 125, q: "Які зміни відбуваються в артеріолах при артеріальній гіпертензії:", options: ["Гідропічна дистрофія", "Жирова дистрофія", "Гіаліноз", "Склероз", "Зерниста дистрофія"], a: 2, exp: "Стійкий спазм і підвищення проникності стінки артеріол при гіпертонічній хворобі призводять до плазматичного просочування та розвитку судинного гіалінозу (артеріолосклерозу)." },
+            { id: 126, q: "Назвіть фактор ризику, що входить у «велику трійцю» розвитку гіпертонічної хвороби:", options: ["Ожиріння", "Надмірне споживання кухонної солі", "Тютюнопаління", "Гіподинамія", "Гіперліпопротеїнемія"], a: 4, exp: "До класичної «великої трійці» факторів ризику серцево-судинних захворювань відносять артеріальну гіпертензію, гіперліпопротеїнемію (гіперхолестеринемію) та тютюнопаління." },
+            { id: 127, q: "З яким збудником пов'язують етіологію ревматизму?", options: ["β-гемолітичним стрептококом групи А", "Пневмококом", "Helicobacter pylori", "Стафілококом", "Вірусами"], a: 0, exp: "Ревматизм (гостра ревматична лихоманка) є інфекційно-алергічним захворюванням, пусковим чинником якого є β-гемолітичний стрептокок групи А." },
+            { id: 128, q: "З утворенням якої речовини в стінках судин пов'язані зміни при гіпертонічній хворобі?", options: ["Гіаліноз", "Амілоїдоз", "Гемоглобін", "Ліпопротеїди", "Мікроелементи"], a: 0, exp: "Просочування стінки артеріол білками плазми крові з подальшим їх ущільненням веде до утворення судинного гіаліну (гіалінозу)." },
+            { id: 129, q: "Яку назву має третя клініко-морфологічна стадія гіпертонічної хвороби?", options: ["Органна", "Поширених змін артеріол", "Доклінічна", "Транзиторна", "Вторинних змін"], a: 4, exp: "Три морфологічні стадії гіпертонічної хвороби: 1) доклінічна (транзиторна), 2) поширених змін артерій (артеріол), 3) вторинних змін органів у зв'язку зі зміною артерій." },
+            { id: 130, q: "Найсильнішим фактором у розвитку есенціальної гіпертензії являється:", options: ["Збільшення об'єму плазми", "Паління", "Симпатична гіперактивність", "Порушення ниркових функцій", "Збільшення серцевого викиду"], a: 2, exp: "За нейрогенною теорією Ланга–М'ясникова, провідним пусковим фактором есенціальної гіпертензії є психоемоційне перенапруження та стійка симпатична гіперактивність." },
+            { id: 131, q: "Яка головна транспортна форма холестерину?", options: ["Хіломікрони", "ЛПНЩ", "Фосфоліпіди", "ЛПВЩ", "ЛПДНЩ"], a: 1, exp: "Ліпопротеїди низької щільності (ЛПНЩ) є основними переносниками холестерину до периферичних тканин і мають високу атерогенність." },
+            { id: 132, q: "Скільки триває процес організації при інфаркті міокарду?", options: ["8 тиж.", "10 год.", "20 тиж.", "2 тиж.", "24 год."], a: 0, exp: "Стадія організації (заміщення некротизованого міокарда сполучною тканиною з формуванням постінфарктного рубця) триває приблизно 7–8 тижнів." },
+            { id: 133, q: "Який морфогенез II стадії інфаркту міокарду?", options: ["Атеросклероз", "Коронароспазм", "Судинний некроз", "Організація", "Ішемічна дистрофія"], a: 2, exp: "Інфаркт міокарда проходить 3 стадії: 1) ішемічну (ішемічної дистрофії — перші 18–24 год), 2) некротичну (судинний некроз), 3) стадію організації (рубцювання)." },
+            { id: 134, q: "Яку назву має третя стадія атеросклерозу?", options: ["Фіброзних бляшок", "Ускладнених уражень", "Доліпідна", "Виразкування", "Ліпідних плям"], a: 0, exp: "Макроскопічні стадії атеросклерозу: 1) доліпідна, 2) ліпідних плям і смужок, 3) фіброзних бляшок, 4) ускладнених уражень (виразкування, тромбоз), 5) атерокальциноз." },
+            { id: 135, q: "Яка оболонка артерій уражається при атеросклерозі?", options: ["Зовнішня", "Середня", "Внутрішня", "Адвентиціальна", "Всі оболонки"], a: 2, exp: "Атеросклероз уражає внутрішню оболонку (інтиму) артерій еластичного та м'язово-еластичного типу." },
+            { id: 136, q: "Фактором ризику атеросклерозу є:", options: ["Голодування", "Артеріальна гіпотензія", "Зменшення катехоламінів", "Надмірна фізична активність", "Підвищення рівня холестерину"], a: 4, exp: "Гіперхолестеринемія (підвищення рівня холестерину та атерогенних ЛПНЩ у крові) є головним біохімічним фактором розвитку атеросклерозу." },
+            { id: 137, q: "Яку назву має перша стадія інфаркту міокарда?", options: ["Кардіосклероз", "Організації", "Ішемічної дистрофії", "Атрофії", "Некрозу"], a: 2, exp: "Перша стадія інфаркту міокарда (до 18–24 годин від початку ішемії) називається ішемічною стадією, або стадією ішемічної дистрофії." },
+            { id: 138, q: "З чого складаються фіброзні бляшки?", options: ["Еластичних, колагенових волокон", "Фібрину", "Глобулінів", "Фібробластів", "Глюкозаміногліканів"], a: 0, exp: "Фіброзна бляшка складається з ліпідно-білкового детриту (атероматозних мас), вкритого щільною сполучнотканинною покришкою з колагенових та еластичних волокон." },
+            { id: 139, q: "Яка з перерахованих форм ІХС є гострою?", options: ["Дрібновогнищевий кардіосклероз", "Прогресуюча стенокардія", "Постінфарктний кардіосклероз", "Міокардит", "Дифузний кардіосклероз"], a: 1, exp: "До гострих форм ІХС належать раптова коронарна смерть, гострий інфаркт міокарда та нестабільна (прогресуюча) стенокардія." },
+            { id: 140, q: "Яку назву має розплавлення міокарду?", options: ["Атероматоз", "Ішемічний некроз", "Міомаляція", "Кіста", "Секвестр"], a: 2, exp: "Міомаляція — це розм'якшення та аутолітичне розплавлення некротизованої ділянки серцевого м'яза, що може призвести до розриву стінки серця." },
+            { id: 141, q: "Яку назву має патологічний стан в легеневій тканині, який характеризується підвищеним вмістом у ній повітря?", options: ["Асфіксія", "Бронхоектаз", "Емфізема", "Ателектаз", "Пневмосклероз"], a: 2, exp: "Емфізема легень — патологічний стан, що характеризується надмірним розширенням повітряних просторів дистальніше термінальних бронхіол і підвищеним вмістом повітря в легенях." },
+            { id: 142, q: "Який епітелій вистилає дихальні шляхи?", options: ["Одношаровий ворсинчастий", "Одношаровий війчастий", "Плоский одношаровий", "Перехідний", "Плоский багатошаровий"], a: 1, exp: "Слизова оболонка повітроносних шляхів вистелена одношаровим багаторядним миготливим (війчастим) епітелієм, що забезпечує мукоциліарний кліренс." },
+            { id: 143, q: "У хворого діагностовано гострий бронхіт. Вкажіть, який із нижчеперелічених факторів був його причиною?", options: ["Алергія", "Важка травма", "Гіповітаміноз", "Запиленість повітря", "Охолодження"], a: 4, exp: "Загальне або місцеве охолодження організму знижує місцевий імунітет дихальних шляхів та активує умовно-патогенну флору, провокуючи гострий бронхіт." },
+            { id: 144, q: "На ґрунті чого розвивається чорна індурація легень?", options: ["Кисневого голодування", "Газового ацидозу", "Венозного повнокрів'я", "Жирової дистрофії", "Закислення строми легень"], a: 2, exp: "Хронічне венозне повнокрів'я в малому колі кровообігу викликає діапедез еритроцитів (гемосидероз) і склероз строми легень (бура індурація; при поєднанні з антракозом — чорна індурація)." },
+            { id: 145, q: "В нормі частота дихальних рухів складає:", options: ["20-22", "12-14", "14-16", "18-20", "16-18"], a: 4, exp: "У здорової дорослої людини в стані спокою частота дихальних рухів (ЧДР) становить 16–18 (16–20) за хвилину." },
+            { id: 146, q: "Найменшою структурною одиницею респіраторної частини легенів є:", options: ["Бронхіола", "Сегмент", "Ацинус", "Частка", "Часточка"], a: 2, exp: "Легеневий ацинус — це система розгалуження однієї термінальної (кінцевої) бронхіоли на респіраторні бронхіоли, альвеолярні ходи та альвеолярні мішечки." },
+            { id: 147, q: "Які зміни відбуваються в серці при хронічних захворюваннях дихальної системи?", options: ["Ендокардит", "Легеневе серце", "Набута вада", "Тигрове серце", "Бичаче серце"], a: 1, exp: "Підвищення тиску в малому колі кровообігу (легенева гіпертензія) при хронічних хворобах легень призводить до гіпертрофії та дилатації правого шлуночка — формується «легеневе серце»." },
+            { id: 148, q: "Яку назву має бронхіт, якщо патологічний процес охоплює всі шари стінки бронхів?", options: ["Катаральний бронхіт", "Ендобронхіт", "Ендомезобронхіт", "Панбронхіт", "Бронхопневмонія"], a: 3, exp: "Панбронхіт — це глибоке запалення, яке поширюється на слизову, підслизову, м'язово-хрящову та адвентиціальну оболонки бронха." },
+            { id: 149, q: "Що запобігає спадінню легень і має захисні властивості?", options: ["Ендотелій", "Капілярна сітка", "Плевра", "Клітини крові", "Сурфактант"], a: 4, exp: "Сурфактант — поверхнево-активна речовина, що вистилає альвеоли зсередини, знижує поверхневий натяг, запобігає ателектазу (спаданню альвеол) на видиху та має бактерицидну дію." },
+            { id: 150, q: "Якого ускладнення при хронічному бронхіті слід чекати, якщо мають місце склеротичні зміни, дистрофія еластичного, м'язового і хрящового каркасів, під час кашлю зростає внутрішньобронхіальний тиск, змінена стінка бронха розширюється і вибухає?", options: ["Бронхопневмонія", "Панбронхіт", "Крупозна пневмонія", "Бронхоектази", "Пневмосклероз"], a: 3, exp: "Руйнування м'язово-еластичного каркаса стінки бронха при хронічному панбронхіті під дією кашльових поштовхів призводить до стійкого розширення бронхів — бронхоектазів." },
+            { id: 151, q: "Який збудник викликає крупозну пневмонію?", options: ["Вірус", "Клостридії", "Пневмококи", "Шигели", "Вібріон"], a: 2, exp: "Класичним збудником крупозної (часткової, плевро-) пневмонії є пневмокок (Streptococcus pneumoniae)." },
+            { id: 152, q: "Яку назву має стадія бронхіальної астми, під час якої під впливом комплексів антиген-антитіло вивільнюється біологічно активна речовина гістамін?", options: ["Імунологічна", "Ексудації", "Патофізіологічна", "Альтерації", "Патохімічна"], a: 4, exp: "У патохімічну стадію атопічної бронхіальної астми взаємодія алергену з IgE на поверхні опасистих клітин викликає їх дегрануляцію та викид гістаміну, лейкотрієнів і простагландинів." },
+            { id: 153, q: "Найменшою структурною одиницею респіраторної частини легенів є:", options: ["Частка", "Часточка", "Бронхіола", "Сегмент", "Ацинус"], a: 4, exp: "Структурно-функціональною одиницею респіраторного відділу легень, де відбувається газообмін, є ацинус." },
+            { id: 154, q: "Назвіть другу стадію крупозної пневмонії:", options: ["Альтерації", "Припливу", "Сіре спечінкування", "Червоне спечінкування", "Завершення"], a: 3, exp: "Крупозна пневмонія має 4 стадії: 1) припливу, 2) червоного спечінкування, 3) сірого спечінкування, 4) розрішення (завершення)." },
+            { id: 155, q: "На мікропрепараті легень хворого, який помер від крупозної пневмонії, виявлено, що альвеоли заповнені переважно лейкоцитами і фібрином, наявний мікробний фагоцитоз; хворий помер у стадії:", options: ["Проліферації", "Сірого спечінкування", "Червоного спечінкування", "Припливу", "Завершення"], a: 1, exp: "У стадію сірого спечінкування (4–6 день) еритроцити лізуються, а в альвеолярному ексудаті переважають нейтрофільні лейкоцити та нитки фібрину, легеня набуває сірого кольору та щільності печінки." },
+            { id: 156, q: "Яке ускладнення пневмонії є позалегеневим?", options: ["Гангрена", "Абсцедування", "Лімфаденіт", "Карніфікація", "Бронхоектази"], a: 2, exp: "До легеневих ускладнень належать карніфікація, абсцес і гангрена легені; до позалегеневих (лімфогенних і гематогенних) — гнійний медіастиніт, лімфаденіт, перикардит, менінгіт." },
+            { id: 157, q: "Яка задишка розвивається при бронхіальній астмі?", options: ["Дихання поверхневе", "Дихання глибоке", "Інспіраторна", "Експіраторна", "Фізіологічна"], a: 3, exp: "Спазм дрібних бронхів та бронхіол, набряк слизової та густий в'язкий слиз утруднюють насамперед видих — розвивається експіраторна задишка." },
+            { id: 158, q: "На розтині хворого, що помер від крупозної пневмонії, одна з легеневих долей збільшена, червона, нагадує печінку. На мікропрепараті альвеоли цієї долі заповнені еритроцитами і фібрином. На якій стадії розвитку крупозної пневмонії помер хворий?", options: ["Припливу", "Червоного спечінкування", "Проліферації", "Завершення", "Сірого спечінкування"], a: 1, exp: "У стадію червоного спечінкування (2–3 день) альвеоли заповнені фібринозним ексудатом із великою кількістю еритроцитів, що надає частці легені червоного кольору та печінкової щільності." },
+            { id: 159, q: "Чим здебільшого закінчується бронхопневмонія?", options: ["Секвестрацією", "Пневмосклерозом", "Емпіємою", "Видужанням", "Лімфангітом"], a: 3, exp: "За умови своєчасного лікування ексудат у вогнищах бронхопневмонії розсмоктується і захворювання зазвичай закінчується повним видужанням." },
+            { id: 160, q: "В якій віковій категорії частіше виникає бронхопневмонія?", options: ["40-45 р.", "15-20 р.", "30-40 р.", "20-30 р.", "10-15 р."], a: 4, exp: "Вогнищева пневмонія (бронхопневмонія) найчастіше розвивається в дитячому та літньому віці; серед запропонованих у тесті вікових категорій правильною є 10–15 р." },
+            { id: 161, q: "Яким терміном позначають періодичне рефлекторне скорочення м’язів шлунка і діафрагми?", options: ["Гикавка", "Дискінезія", "Нудота", "Печія", "Діарея"], a: 0, exp: "Гикавка — це раптові мимовільні клонічні скорочення діафрагми та міжреберних м'язів із різким закриттям голосової щілини." },
+            { id: 162, q: "Яка найчастіша патологія травного каналу?", options: ["Коліт", "Дуоденіт", "Виразкова хвороба", "Ентерит", "Гастрит"], a: 4, exp: "Гастрит (гостре або хронічне запалення слизової оболонки шлунка) є найпоширенішим захворюванням шлунково-кишкового тракту." },
+            { id: 163, q: "Яким терміном позначають повну відсутність апетиту при об’єктивній потребі в харчуванні:", options: ["Нудота", "Блювота", "Печія", "Діарея", "Анорексія"], a: 4, exp: "Анорексія — це стійке зниження або повна відсутність апетиту за наявності фізіологічної потреби організму в їжі." },
+            { id: 164, q: "Назвіть механізм розвитку виразкової хвороби:", options: ["Зниження тонусу парасимпатичної НС", "Порушення рівноваги між захистом і пошкодженням", "Посилення секреції", "Порушення режиму харчування", "Термічне пошкодження шлунку"], a: 1, exp: "Основним патогенетичним механізмом виразкової хвороби є дисбаланс між факторами агресії (HCl, пепсин, H. pylori) та факторами захисту слизової оболонки (слиз, бікарбонати, мікроциркуляція)." },
+            { id: 165, q: "Яка роль Helicobacter pylori у розвитку виразкової хвороби?", options: ["Руйнує слизовий бар’єр", "Підвищує вміст соляної кислоти", "Стимулює шлункову секрецію", "Погіршує кровопостачання", "Порушує регенерацію"], a: 0, exp: "Helicobacter pylori продукує уреазу, муциназу та цитотоксини, які розщеплюють захисний слизовий бар'єр шлунка і відкривають доступ кислоті та пепсину до епітелію." },
+            { id: 166, q: "При обстеженні дитини 7 років виявилося, що у неї не перетравлюється білкова їжа. Це могло статися внаслідок недостатньої функції:", options: ["Печінки", "Шлунка", "Підшлункової залози", "12-ти палої кишки", "Слинних залоз"], a: 1, exp: "Початкове і ключове розщеплення білків відбувається в шлунку під дією ферменту пепсину в кислому середовищі соляної кислоти (при ахілії порушується перетравлення білків)." },
+            { id: 167, q: "Яким терміном позначають відчуття припікання в нижній частині стравоходу?", options: ["Нудота", "Печія", "Дискінезія", "Блювота", "Діарея"], a: 1, exp: "Печія виникає внаслідок гастроезофагеального рефлюксу — закидання кислого шлункового вмісту в дистальний відділ стравоходу." },
+            { id: 168, q: "Як глибоко проникає хронічна виразка шлунка?", options: ["Ушкоджує всі шари", "Пошкодження слизової", "Поверхнево", "До м’язового шару", "До серозної оболонки"], a: 3, exp: "На відміну від ерозії (поверхневий дефект у межах слизової), хронічна виразка проникає глибоко в стінку шлунка, досягаючи м'язового шару, а іноді й серозної оболонки." },
+            { id: 169, q: "Ускладнення черевного тифу з боку кишечника:", options: ["Атрофія слизової", "Перфорація виразок", "Спазм кишки", "Полікістоз", "Поліпоз"], a: 1, exp: "У стадію утворення виразок та чистих виразок при черевному тифі найнебезпечнішими кишковими ускладненнями є профузна кишкова кровотеча та перфорація виразки з розвитком перитоніту." },
+            { id: 170, q: "Основна локалізація морфологічних змін при холері:", options: ["Пряма кишка", "Тонка кишка", "Шлунок", "Товста кишка", "Стравохід"], a: 1, exp: "Холерний вібріон розмножується в просвіті тонкої кишки; його ентеротоксин (холероген) викликає гострий серозний гастроентерит із масивною секрецією рідини та електролітів." },
+            { id: 171, q: "Основною функціональною клітиною печінки є:", options: ["Гепатоцит", "Еритроцит", "Ендотеліоцит", "Міоцит", "Нейроцит"], a: 0, exp: "Гепатоцити становлять близько 80% маси печінки і виконують усі її основні метаболічні, дезінтоксикаційні, білковосинтетичні та жовчоутворювальні функції." },
+            { id: 172, q: "Чи змінюються розміри печінки в стадії жовтої атрофії?", options: ["Зменшується", "—", "Нерівномірно змінюються", "Залишається незмінною", "Збільшується"], a: 0, exp: "При токсичній дистрофії печінки в стадію жовтої дистрофії (атрофії) внаслідок масивного некрозу та аутолізу гепатоцитів печінка різко зменшується в розмірах, стає в'ялою, а її капсула зморщується." },
+            { id: 173, q: "При дизентерії найчастіше уражається:", options: ["Шлунок", "Тонка кишка", "Сигмоподібна і пряма кишка", "Стравохід", "Дванадцятипала кишка"], a: 2, exp: "При шигельозі (бактеріальній дизентерії) розвивається фібринозний (дифтеритичний) коліт з переважною локалізацією в сигмоподібній та прямій кишках." },
+            { id: 174, q: "Що означає термін «стеаторея»?", options: ["Наявність жовчних кислот", "Уробіліноген в сечі", "Неперетравлені жири в калі", "Кал безколірний", "Зміна запаху калу"], a: 2, exp: "Стеаторея («жирний стілець») — надмірне виділення з калом нейтрального жиру, жирних кислот і мил при зовнішньосекреторній недостатності підшлункової залози або дефіциті жовчі (ахолії)." },
+            { id: 175, q: "Чим характеризується гострий гепатоз?", options: ["Склерозом", "Некрозом", "Атрофією паренхіми", "Запальними змінами", "Гіперемією"], a: 1, exp: "Гострий гепатоз (токсична дистрофія печінки) характеризується важкою жировою дистрофією та прогресуючим масивним некрозом паренхіми печінки." },
+            { id: 176, q: "Назвіть загальний клінічний прояв печінкової недостатності:", options: ["Лейкопенія", "Вологість шкіри", "Іктеричність шкіри", "Зміни ШОЕ", "Гіпотермія"], a: 2, exp: "Порушення захоплення, кон'югації та екскреції білірубіну пошкодженими гепатоцитами призводить до накопичення білірубіну в крові та жовтяничного забарвлення (іктеричності) шкіри і склер." },
+            { id: 177, q: "Які види печінкової недостатності виділяють за перебігом?", options: ["Гостра, хронічна", "Легка, середня, важка", "Спадкова, набута", "Дистрофічна, атрофічна", "Токсична, запальна"], a: 0, exp: "За клінічним перебігом розрізняють гостру печінкову недостатність (розвивається за години чи дні) та хронічну (прогресує місяцями і роками при цирозі та хронічному гепатиті)." },
+            { id: 178, q: "Морфологічним проявом хронічного гепатиту є:", options: ["Ексудація", "Деструкція паренхіми", "Гнійне запалення", "Проліферація", "Серозне запалення"], a: 3, exp: "Хронічний гепатит є продуктивним запаленням, для якого характерна лімфомакрофагальна інфільтрація та проліферація клітин строми (портальних трактів) із розвитком фіброзу." },
+            { id: 179, q: "Назвіть II фазу гострої ниркової недостатності:", options: ["Завершальна", "Олігоурична", "Ішемічна", "Початкова", "Діуретична"], a: 1, exp: "Перебіг гострої ниркової недостатності (ГНН) має 4 стадії: 1) початкова (шокова), 2) олігоанурична (олігоурична), 3) відновлення діурезу (поліурична), 4) видужання." },
+            { id: 180, q: "Добова кількість сечі (добовий діурез) становить:", options: ["1,5 л", "0,5 л", "5,5 л", "10,5 л", "2,5 л"], a: 0, exp: "У здорової дорослої людини добовий діурез у середньому становить 1,2–1,5 літра (близько 70–80% від випитої рідини)." },
+            { id: 181, q: "Уремія виникає при зменшенні кількості діючих нефронів до:", options: ["5%", "25%", "60%", "10%", "40%"], a: 3, exp: "Кінцева стадія хронічної ниркової недостатності (уремія) розвивається, коли кількість функціонуючих нефронів зменшується до 10% і менше від вихідної." },
+            { id: 182, q: "Протеїнурія — це виділення з сечею:", options: ["Еритроцитів", "Солей", "Білків", "Вуглеводів", "Лейкоцитів"], a: 2, exp: "Протеїнурія — підвищене виділення білка з сечею (понад 0,033 г/л або понад 50–150 мг/добу) внаслідок ураження клубочкового фільтра або канальцевої реабсорбції." },
+            { id: 183, q: "Яка причина анемії при хронічній нирковій недостатності?", options: ["Підвищена кровоточивість", "Гемоліз еритроцитів", "Отруєння аміаком", "Дефіцит вітаміну В-12", "Дефіцит еритропоетину"], a: 4, exp: "При склерозі ниркової паренхіми різко знижується синтез нирками гормону еритропоетину, що стимулює еритропоез у кістковому мозку, тому розвивається нефрогенна анемія." },
+            { id: 184, q: "Ніктурія — це патологічний стан, при якому спостерігається:", options: ["Зменшення добового діурезу", "Збільшення добового діурезу", "Зменшення нічного діурезу", "Збільшення денного діурезу", "Збільшення нічного діурезу"], a: 4, exp: "Ніктурія — переважання нічного діурезу над денним (у нормі вдень виділяється 2/3–3/4 добової сечі), що є ранньою ознакою зниження концентраційної функції нирок." },
+            { id: 185, q: "Структурно-функціональною одиницею нирки є:", options: ["Долька", "Клубочок", "Нефрон", "Ацинус", "Каналець"], a: 2, exp: "Нефрон (ниркове тільце та система канальців) є головною структурно-функціональною одиницею нирки; у кожній нирці налічується близько 1 млн нефронів." },
+            { id: 186, q: "Гематурія — це поява в сечі:", options: ["Лейкоцитів", "Вуглеводів", "Еритроцитів", "Білків", "Уратів"], a: 2, exp: "Гематурія (мікро- або макрогематурія) — наявність еритроцитів у сечі понад фізіологічну норму." },
+            { id: 187, q: "Як змінюється швидкість клубочкової фільтрації при гострій нирковій недостатності?", options: ["140 мл/хв", "10 мл/хв", "50 мл/хв", "120 мл/хв", "100 мл/хв"], a: 1, exp: "У нормі ШКФ становить близько 100–120 мл/хв, а при гострій нирковій недостатності внаслідок спазму приносних артеріол і падіння фільтраційного тиску вона різко знижується до 10 мл/хв і нижче." },
+            { id: 188, q: "Піурія — це виділення з сечею великої кількості:", options: ["Фосфатів", "Еритроцитів", "Уратів", "Білків", "Лейкоцитів"], a: 4, exp: "Піурія (лейкоцитурія) — наявність значної кількості лейкоцитів (гною) в сечі, що свідчить про гнійно-запальний процес у нирках або сечовивідних шляхах (пієлонефрит, цистит)." },
+            { id: 189, q: "Такий симптом як раптовий біль у животі, запаморочення, миготіння «мушок» перед очима, втрата свідомості, блідість шкіри, ціаноз губ, зниження АТ, ниткоподібний пульс виникають при:", options: ["Трубному аборті", "Пухирному занеску", "Еклампсії", "Нефропатії", "Фіброміомі матки"], a: 0, exp: "При перериванні трубної вагітності (трубному аборті або розриві труби) виникає гостра внутрішньочеревна кровотеча з клінікою геморагічного шоку." },
+            { id: 190, q: "Великі розриви шийки матки спостерігаються:", options: ["У 20%", "У 5%", "У 25%", "У 30%", "У 10%"], a: 4, exp: "За даними акушерської патології, значні (глибокі) розриви шийки матки під час пологів зустрічаються приблизно у 10% роділь." },
+            { id: 191, q: "За клінікою і наслідками найважчим різновидом гестозу є:", options: ["Блювота", "Еклампсія", "Нефропатія", "Водянка", "Птіалізм"], a: 1, exp: "Пізні гестози (прееклампсія/еклампсія) прогресують від водянки вагітних і нефропатії до найважчої стадії — еклампсії, що загрожує життю матері та плода." },
+            { id: 192, q: "Розрив промежини настає:", options: ["При слабкості пологової діяльності", "При переношеній вагітності", "При всіх пологах", "В момент прорізування голови", "При швидкому розтягненні тканин"], a: 3, exp: "Найбільше навантаження і розтягнення тканин тазового дна відбувається в другому періоді пологів саме в момент прорізування голівки плода." },
+            { id: 193, q: "Трубний аборт відбувається в наступні терміни:", options: ["На 32 тижні", "На 22 тижні", "На 20 тижні", "На 5–6 тижні", "На 12–13 тижні"], a: 3, exp: "Стінка маткової труби не пристосована до розтягнення та глибокої інвазії ворсин хоріона, тому переривання трубної вагітності найчастіше відбувається на ранніх термінах — на 5–6 тижні." },
+            { id: 194, q: "Гемолітична анемія новонародженого виникає:", options: ["При антигенній неоднорідності", "При дефіциті ферментів", "При зміні гемоглобіну", "При неповноцінності мембран", "При отруєнні гемолітичними отрутами"], a: 0, exp: "Гемолітична хвороба (анемія) новонародженого розвивається при імунологічній несумісності (антигенній неоднорідності) крові матері та плода за резус-фактором або системою АВ0." },
+            { id: 195, q: "Яку назву має складний симптомокомплекс, проявом якого є судомні приступи:", options: ["Птіалізм", "Водянка", "Еклампсія", "Блювота", "Нефропатія"], a: 2, exp: "Еклампсія — критична форма пізнього гестозу, головним клінічним проявом якої є напади тоніко-клонічних судом із втратою свідомості." },
+            { id: 196, q: "Самовільний (спонтанний) пізній викидень трапляється в терміни:", options: ["До 10 тиж", "Від 10 тиж до 14 тиж", "Від 14 тиж до 28 тиж", "Від 38 тиж до 40 тиж", "Від 28 тиж до 38 тиж"], a: 2, exp: "Ранній самовільний викидень відбувається до 12–14 тижнів вагітності, а пізній викидень — у терміні від 14 до 28 тижнів (після 28 тижнів пологи вважаються передчасними)." },
+            { id: 197, q: "Яку назву має одне з ускладнень аборту або пологів, коли частинка плаценти не втрачає зв'язку із стінкою матки і проростає сполучною тканиною?", options: ["Пухирний занесок", "Післяпологовий ендометрит", "Післяпологовий параметрит", "Передчасне відшарування плаценти", "Плацентарний поліп"], a: 4, exp: "Плацентарний поліп формується із затриманої в порожнині матки ділянки плацентарної тканини, яка організується сполучною тканиною та просочується фібрином і кров'ю." },
+            { id: 198, q: "При повторній вагітності у матері резус(-), а у плода резус(+), розвивається:", options: ["Гемоліз еритроцитів", "Лейкопенія", "Геморагічний діатез", "Лейкоцитоз", "Пришвидшення ШОЕ"], a: 0, exp: "При резус-конфлікті материнські антирезусні антитіла (IgG) проникають крізь плаценту до плода і викликають імунний гемоліз його Rh(+) еритроцитів." }
+        ];
+
+        // ==========================================
+        // 3. УПРАВЛІННЯ СТАНОМ ТА LOCALSTORAGE
+        // ==========================================
+        const STORAGE_KEY = 'patomorf_trainer_v1';
+
+        let appState = {
+            theme: 'light',
+            learnedIds: [],      // ID питань, на які хоча б раз відповіли правильно
+            mistakeIds: [],      // ID питань із поточними помилками
+            totalAnswered: 0,
+            totalCorrect: 0,
+            bestExamGrade: null
+        };
+
+        // Поточна сесія тестування
+        let quizSession = {
+            mode: 'exam',        // 'exam' | 'topic' | 'mistakes'
+            topicTitle: '',
+            questions: [],       // Масив підготовлених питань з варіантами
+            currentIndex: 0,
+            answers: {},         // { qIndex: selectedOptionIndex }
+            instantFeedback: false,
+            timerSeconds: 45 * 60,
+            timerInterval: null,
+            isPaused: false
+        };
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    appState = { ...appState, ...parsed };
+                }
+            } catch (e) {
+                console.error("Помилка читання localStorage:", e);
+            }
+            applyTheme(appState.theme);
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+            } catch (e) {
+                console.error("Помилка збереження localStorage:", e);
+            }
+            updateDashboardStats();
+        }
+
+        function applyTheme(theme) {
+            const html = document.documentElement;
+            if (theme === 'dark') {
+                html.classList.add('dark');
+            } else {
+                html.classList.remove('dark');
+            }
+            appState.theme = theme;
+        }
+
+        function toggleTheme() {
+            const nextTheme = appState.theme === 'dark' ? 'light' : 'dark';
+            applyTheme(nextTheme);
+            saveState();
+        }
+
+        // ==========================================
+        // 4. ДОПОМІЖНІ ФУНКЦІЇ ТА НАВІГАЦІЯ
+        // ==========================================
+        function getTopicByQuestionId(id) {
+            return TOPICS.find(t => id >= t.range[0] && id <= t.range[1]) || TOPICS[0];
+        }
+
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function showView(viewId) {
+            ['view-home', 'view-topics', 'view-quiz', 'view-results', 'view-cheatsheet'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+            document.getElementById(viewId).classList.remove('hidden');
+
+            const homeBtn = document.getElementById('btn-home-nav');
+            if (viewId === 'view-home') {
+                homeBtn.classList.add('hidden');
+            } else {
+                homeBtn.classList.remove('hidden');
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function goHome() {
+            stopTimer();
+            updateDashboardStats();
+            showView('view-home');
+        }
+
+        function showModal(title, body, buttons) {
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-body').textContent = body;
+            const actionsEl = document.getElementById('modal-actions');
+            actionsEl.innerHTML = '';
+
+            buttons.forEach(btn => {
+                const b = document.createElement('button');
+                b.textContent = btn.text;
+                b.className = btn.primary
+                    ? 'px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold transition'
+                    : 'px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-sm font-semibold transition';
+                b.onclick = () => {
+                    closeModal();
+                    if (btn.onClick) btn.onClick();
+                };
+                actionsEl.appendChild(b);
+            });
+
+            const modal = document.getElementById('custom-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('custom-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function openResetModal() {
+            showModal(
+                "Скинути весь прогрес?",
+                "Уся статистика вивчених питань, список помилок та кращий бал заліку будуть очищені. Продовжити?",
+                [
+                    { text: "Скасувати", primary: false },
+                    {
+                        text: "Так, скинути",
+                        primary: true,
+                        onClick: () => {
+                            appState.learnedIds = [];
+                            appState.mistakeIds = [];
+                            appState.totalAnswered = 0;
+                            appState.totalCorrect = 0;
+                            appState.bestExamGrade = null;
+                            saveState();
+                        }
+                    }
+                ]
+            );
+        }
+
+        // ==========================================
+        // 5. ОНОВЛЕННЯ СТАТИСТИКИ НА ГОЛОВНІЙ
+        // ==========================================
+        function updateDashboardStats() {
+            const learnedCount = appState.learnedIds.length;
+            const mistakesCount = appState.mistakeIds.length;
+            const accuracy = appState.totalAnswered > 0
+                ? Math.round((appState.totalCorrect / appState.totalAnswered) * 100)
+                : 0;
+            const coveragePercent = Math.round((learnedCount / QUESTIONS.length) * 100);
+
+            document.getElementById('stat-learned').textContent = learnedCount;
+            document.getElementById('stat-accuracy').textContent = accuracy;
+            document.getElementById('stat-mistakes').textContent = mistakesCount;
+            document.getElementById('stat-best-grade').textContent = appState.bestExamGrade !== null ? `${appState.bestExamGrade} / 12` : '—';
+            document.getElementById('stat-percent-bar').textContent = `${coveragePercent}%`;
+            document.getElementById('progress-bar-fill').style.width = `${coveragePercent}%`;
+            document.getElementById('badge-mistakes-count').textContent = `${mistakesCount} питань у списку`;
+        }
+
+        // ==========================================
+        // 6. ЕКРАН РОЗДІЛІВ
+        // ==========================================
+        function openTopics() {
+            const grid = document.getElementById('topics-grid');
+            grid.innerHTML = '';
+
+            TOPICS.forEach(topic => {
+                const topicQs = QUESTIONS.filter(q => q.id >= topic.range[0] && q.id <= topic.range[1]);
+                const learnedInTopic = topicQs.filter(q => appState.learnedIds.includes(q.id)).length;
+                const pct = Math.round((learnedInTopic / topicQs.length) * 100);
+
+                const card = document.createElement('button');
+                card.className = "text-left bg-white dark:bg-slate-900 hover:border-indigo-400 dark:hover:border-indigo-500 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm transition flex flex-col justify-between gap-3";
+                card.onclick = () => startTopicQuiz(topic);
+
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between text-xs text-slate-400 mb-1">
+                            <span>Питання ${topic.range[0]}–${topic.range[1]}</span>
+                            <span class="font-semibold text-indigo-600 dark:text-indigo-400">${learnedInTopic}/${topicQs.length}</span>
+                        </div>
+                        <h3 class="font-bold text-sm sm:text-base text-slate-900 dark:text-white leading-snug">${topic.title}</h3>
+                    </div>
+                    <div class="w-full h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                        <div class="h-full bg-indigo-500 rounded-full" style="width: ${pct}%"></div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+
+            showView('view-topics');
+        }
+
+        // ==========================================
+        // 7. ПІДГОТОВКА ТА ЗАПУСК ТЕСТУВАННЯ
+        // ==========================================
+        function prepareQuestions(rawList, shuffleQuestionsOrder) {
+            const shouldShuffleOptions = document.getElementById('opt-shuffle').checked;
+            const list = shuffleQuestionsOrder ? shuffleArray(rawList) : [...rawList];
+
+            return list.map(item => {
+                const indexedOptions = item.options.map((text, idx) => ({
+                    text,
+                    isCorrect: idx === item.a
+                }));
+                const finalOptions = shouldShuffleOptions ? shuffleArray(indexedOptions) : indexedOptions;
+                return {
+                    id: item.id,
+                    q: item.q,
+                    exp: item.exp,
+                    topic: getTopicByQuestionId(item.id).title,
+                    options: finalOptions
+                };
+            });
+        }
+
+        function startExam() {
+            const selected = prepareQuestions(QUESTIONS, true).slice(0, 50);
+            const instant = document.getElementById('opt-instant-exam').checked;
+
+            quizSession = {
+                mode: 'exam',
+                topicTitle: 'Симулятор заліку (50 випадкових)',
+                questions: selected,
+                currentIndex: 0,
+                answers: {},
+                instantFeedback: instant,
+                timerSeconds: 45 * 60,
+                timerInterval: null,
+                isPaused: false
+            };
+
+            setupQuizUI();
+            startTimer();
+            showView('view-quiz');
+        }
+
+        function startTopicQuiz(topic) {
+            const topicQs = QUESTIONS.filter(q => q.id >= topic.range[0] && q.id <= topic.range[1]);
+            const selected = prepareQuestions(topicQs, false);
+
+            quizSession = {
+                mode: 'topic',
+                topicTitle: topic.title,
+                questions: selected,
+                currentIndex: 0,
+                answers: {},
+                instantFeedback: true,
+                timerSeconds: 0,
+                timerInterval: null,
+                isPaused: false
+            };
+
+            setupQuizUI();
+            showView('view-quiz');
+        }
+
+        function startAllSequential() {
+            const selected = prepareQuestions(QUESTIONS, false);
+            quizSession = {
+                mode: 'topic',
+                topicTitle: 'Усі 198 питань по порядку',
+                questions: selected,
+                currentIndex: 0,
+                answers: {},
+                instantFeedback: true,
+                timerSeconds: 0,
+                timerInterval: null,
+                isPaused: false
+            };
+
+            setupQuizUI();
+            showView('view-quiz');
+        }
+
+        function startMistakesMode() {
+            if (appState.mistakeIds.length === 0) {
+                showModal(
+                    "Помилок немає!",
+                    "У твоєму списку помилок зараз порожньо. Пройди залік або розділи, щоб виявити складні питання.",
+                    [{ text: "Чудово", primary: true }]
+                );
+                return;
+            }
+
+            const mistakeQs = QUESTIONS.filter(q => appState.mistakeIds.includes(q.id));
+            const selected = prepareQuestions(mistakeQs, true);
+
+            quizSession = {
+                mode: 'mistakes',
+                topicTitle: 'Робота над помилками',
+                questions: selected,
+                currentIndex: 0,
+                answers: {},
+                instantFeedback: true,
+                timerSeconds: 0,
+                timerInterval: null,
+                isPaused: false
+            };
+
+            setupQuizUI();
+            showView('view-quiz');
+        }
+
+        function setupQuizUI() {
+            stopTimer();
+            const badge = document.getElementById('quiz-mode-badge');
+            const timerBox = document.getElementById('exam-timer-box');
+
+            if (quizSession.mode === 'exam') {
+                badge.textContent = 'Залік';
+                badge.className = 'px-2.5 py-0.5 rounded-lg text-xs font-semibold bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300';
+                timerBox.classList.remove('hidden');
+            } else if (quizSession.mode === 'mistakes') {
+                badge.textContent = 'Робота над помилками';
+                badge.className = 'px-2.5 py-0.5 rounded-lg text-xs font-semibold bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300';
+                timerBox.classList.add('hidden');
+            } else {
+                badge.textContent = 'Навчання';
+                badge.className = 'px-2.5 py-0.5 rounded-lg text-xs font-semibold bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300';
+                timerBox.classList.add('hidden');
+            }
+
+            document.getElementById('quiz-topic-label').textContent = quizSession.topicTitle;
+            document.getElementById('quiz-total-num').textContent = quizSession.questions.length;
+
+            renderQuizNavPills();
+            renderCurrentQuestion();
+        }
+
+        // ==========================================
+        // 8. ТАЙМЕР ЗАЛІКУ
+        // ==========================================
+        function startTimer() {
+            updateTimerDisplay();
+            quizSession.timerInterval = setInterval(() => {
+                if (quizSession.isPaused) return;
+                quizSession.timerSeconds--;
+                updateTimerDisplay();
+
+                if (quizSession.timerSeconds <= 0) {
+                    stopTimer();
+                    finishQuiz(true);
+                }
+            }, 1000);
+        }
+
+        function stopTimer() {
+            if (quizSession.timerInterval) {
+                clearInterval(quizSession.timerInterval);
+                quizSession.timerInterval = null;
+            }
+        }
+
+        function toggleTimerPause() {
+            quizSession.isPaused = !quizSession.isPaused;
+            const btn = document.getElementById('btn-pause-timer');
+            btn.textContent = quizSession.isPaused ? 'Продовжити' : 'Пауза';
+        }
+
+        function updateTimerDisplay() {
+            const mins = Math.floor(quizSession.timerSeconds / 60);
+            const secs = quizSession.timerSeconds % 60;
+            const formatted = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+            const el = document.getElementById('exam-timer-text');
+            el.textContent = formatted;
+            if (quizSession.timerSeconds <= 300) {
+                el.classList.add('text-rose-600', 'dark:text-rose-400');
+            } else {
+                el.classList.remove('text-rose-600', 'dark:text-rose-400');
+            }
+        }
+
+        // ==========================================
+        // 9. ВІДОБРАЖЕННЯ ПИТАННЯ ТА ВІДПОВІДЕЙ
+        // ==========================================
+        function renderQuizNavPills() {
+            const container = document.getElementById('quiz-nav-pills');
+            container.innerHTML = '';
+
+            quizSession.questions.forEach((q, idx) => {
+                const pill = document.createElement('button');
+                pill.textContent = idx + 1;
+                const userAns = quizSession.answers[idx];
+                const isCurrent = idx === quizSession.currentIndex;
+
+                let baseCls = "w-8 h-8 rounded-lg text-xs font-bold shrink-0 transition flex items-center justify-center ";
+                if (isCurrent) {
+                    baseCls += "ring-2 ring-indigo-500 bg-indigo-600 text-white";
+                } else if (userAns !== undefined) {
+                    if (quizSession.instantFeedback) {
+                        const isRight = q.options[userAns].isCorrect;
+                        baseCls += isRight
+                            ? "bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300"
+                            : "bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300";
+                    } else {
+                        baseCls += "bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-slate-100";
+                    }
+                } else {
+                    baseCls += "bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700";
+                }
+
+                pill.className = baseCls;
+                pill.onclick = () => {
+                    quizSession.currentIndex = idx;
+                    renderCurrentQuestion();
+                    renderQuizNavPills();
+                };
+                container.appendChild(pill);
+            });
+
+            // Прокрутка до активної кнопки
+            const activePill = container.children[quizSession.currentIndex];
+            if (activePill) {
+                activePill.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+            }
+        }
+
+        function renderCurrentQuestion() {
+            const idx = quizSession.currentIndex;
+            const qObj = quizSession.questions[idx];
+            const selectedIdx = quizSession.answers[idx];
+            const hasAnswered = selectedIdx !== undefined;
+
+            document.getElementById('quiz-current-num').textContent = idx + 1;
+            document.getElementById('question-id-tag').textContent = `Питання № ${qObj.id}`;
+            document.getElementById('question-topic-tag').textContent = qObj.topic;
+            document.getElementById('question-text').textContent = qObj.q;
+
+            // Сховати пояснення при переході на нове питання (якщо не відповіли неправильно)
+            const expBox = document.getElementById('explanation-box');
+            document.getElementById('explanation-text').textContent = qObj.exp;
+            if (hasAnswered && quizSession.instantFeedback && !qObj.options[selectedIdx].isCorrect) {
+                expBox.classList.remove('hidden');
+            } else {
+                expBox.classList.add('hidden');
+            }
+
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+            const letters = ['А', 'Б', 'В', 'Г', 'Д'];
+
+            qObj.options.forEach((opt, optIdx) => {
+                const btn = document.createElement('button');
+                const isSelected = selectedIdx === optIdx;
+
+                let stateClasses = "border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 hover:border-indigo-400 dark:hover:border-indigo-500 text-slate-800 dark:text-slate-200";
+
+                if (hasAnswered) {
+                    if (quizSession.instantFeedback) {
+                        if (opt.isCorrect) {
+                            stateClasses = "border-emerald-500 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-900 dark:text-emerald-200 font-semibold";
+                        } else if (isSelected && !opt.isCorrect) {
+                            stateClasses = "border-rose-500 bg-rose-50 dark:bg-rose-950/60 text-rose-900 dark:text-rose-200";
+                        } else {
+                            stateClasses = "border-slate-200 dark:border-slate-800 opacity-60 text-slate-600 dark:text-slate-400";
+                        }
+                    } else if (isSelected) {
+                        stateClasses = "border-indigo-500 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-900 dark:text-indigo-200 font-semibold";
+                    }
+                }
+
+                btn.className = `w-full text-left p-3.5 sm:p-4 rounded-xl border-2 transition flex items-start gap-3 ${stateClasses}`;
+                btn.onclick = () => selectOption(optIdx);
+
+                btn.innerHTML = `
+                    <span class="w-7 h-7 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">
+                        ${letters[optIdx] || optIdx + 1}
+                    </span>
+                    <span class="text-sm sm:text-base leading-snug flex-1">${opt.text}</span>
+                `;
+
+                optionsContainer.appendChild(btn);
+            });
+
+            // Кнопки навігації
+            document.getElementById('btn-prev-q').disabled = idx === 0;
+            const nextBtn = document.getElementById('btn-next-q');
+            if (idx === quizSession.questions.length - 1) {
+                nextBtn.textContent = 'Завершити тест ✓';
+            } else {
+                nextBtn.textContent = 'Далі →';
+            }
+        }
+
+        function selectOption(optIdx) {
+            const idx = quizSession.currentIndex;
+            const qObj = quizSession.questions[idx];
+
+            // У режимі миттєвої перевірки не дозволяємо змінювати вже зафіксовану відповідь
+            if (quizSession.instantFeedback && quizSession.answers[idx] !== undefined) {
+                return;
+            }
+
+            const wasUnanswered = quizSession.answers[idx] === undefined;
+            quizSession.answers[idx] = optIdx;
+
+            if (wasUnanswered) {
+                const isCorrect = qObj.options[optIdx].isCorrect;
+                recordAnswerStats(qObj.id, isCorrect);
+            }
+
+            renderCurrentQuestion();
+            renderQuizNavPills();
+        }
+
+        function recordAnswerStats(questionId, isCorrect) {
+            appState.totalAnswered += 1;
+            if (isCorrect) {
+                appState.totalCorrect += 1;
+                if (!appState.learnedIds.includes(questionId)) {
+                    appState.learnedIds.push(questionId);
+                }
+                // Вилучаємо зі списку помилок при правильній відповіді
+                appState.mistakeIds = appState.mistakeIds.filter(id => id !== questionId);
+            } else {
+                if (!appState.mistakeIds.includes(questionId)) {
+                    appState.mistakeIds.push(questionId);
+                }
+            }
+            saveState();
+        }
+
+        function toggleExplanation() {
+            const box = document.getElementById('explanation-box');
+            box.classList.toggle('hidden');
+        }
+
+        function prevQuestion() {
+            if (quizSession.currentIndex > 0) {
+                quizSession.currentIndex--;
+                renderCurrentQuestion();
+                renderQuizNavPills();
+            }
+        }
+
+        function nextQuestion() {
+            if (quizSession.currentIndex < quizSession.questions.length - 1) {
+                quizSession.currentIndex++;
+                renderCurrentQuestion();
+                renderQuizNavPills();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        // ==========================================
+        // 10. ЗАВЕРШЕННЯ ТЕСТУ ТА РОЗРАХУНОК ОЦІНКИ
+        // ==========================================
+        function finishQuiz(isTimeout = false) {
+            stopTimer();
+
+            let correctCount = 0;
+            const total = quizSession.questions.length;
+
+            quizSession.questions.forEach((qObj, idx) => {
+                const userAns = quizSession.answers[idx];
+                if (userAns !== undefined) {
+                    const isRight = qObj.options[userAns].isCorrect;
+                    if (isRight) correctCount++;
+
+                    // Якщо в режимі іспиту не було миттєвої перевірки, записуємо статистику зараз
+                    if (!quizSession.instantFeedback) {
+                        recordAnswerStats(qObj.id, isRight);
+                    }
+                } else if (quizSession.mode === 'exam') {
+                    // Пропущене питання в заліку додаємо до помилок
+                    if (!appState.mistakeIds.includes(qObj.id)) {
+                        appState.mistakeIds.push(qObj.id);
+                    }
+                }
+            });
+
+            saveState();
+
+            const percent = Math.round((correctCount / total) * 100);
+            const grade12 = calculate12PointGrade(percent);
+
+            if (quizSession.mode === 'exam') {
+                if (appState.bestExamGrade === null || grade12 > appState.bestExamGrade) {
+                    appState.bestExamGrade = grade12;
+                    saveState();
+                }
+            }
+
+            document.getElementById('res-correct').textContent = `${correctCount} / ${total}`;
+            document.getElementById('res-percent').textContent = `${percent}%`;
+            document.getElementById('res-grade').textContent = `${grade12} б.`;
+
+            const statusEl = document.getElementById('res-status');
+            const emojiEl = document.getElementById('result-emoji');
+            const titleEl = document.getElementById('result-title');
+            const subtitleEl = document.getElementById('result-subtitle');
+
+            if (isTimeout) {
+                subtitleEl.textContent = "Час заліку вичерпано!";
+            } else {
+                subtitleEl.textContent = quizSession.topicTitle;
+            }
+
+            if (percent >= 60) {
+                statusEl.textContent = "Зараховано";
+                statusEl.className = "text-lg font-extrabold mt-0.5 text-emerald-600 dark:text-emerald-400";
+                emojiEl.textContent = percent >= 85 ? "🏆" : "🎉";
+                titleEl.textContent = percent >= 85 ? "Відмінний результат!" : "Тестування складено!";
+            } else {
+                statusEl.textContent = "Не складено";
+                statusEl.className = "text-lg font-extrabold mt-0.5 text-rose-600 dark:text-rose-400";
+                emojiEl.textContent = "📖";
+                titleEl.textContent = "Потрібно ще повторити";
+            }
+
+            renderResultsList();
+            showView('view-results');
+        }
+
+        function calculate12PointGrade(percent) {
+            if (percent >= 96) return 12;
+            if (percent >= 90) return 11;
+            if (percent >= 85) return 10;
+            if (percent >= 78) return 9;
+            if (percent >= 72) return 8;
+            if (percent >= 65) return 7;
+            if (percent >= 60) return 6;
+            if (percent >= 50) return 5;
+            if (percent >= 40) return 4;
+            if (percent >= 25) return 3;
+            if (percent >= 10) return 2;
+            return 1;
+        }
+
+        function renderResultsList() {
+            const onlyWrong = document.getElementById('filter-only-wrong').checked;
+            const listEl = document.getElementById('results-review-list');
+            listEl.innerHTML = '';
+
+            quizSession.questions.forEach((qObj, idx) => {
+                const userAns = quizSession.answers[idx];
+                const isCorrect = userAns !== undefined && qObj.options[userAns].isCorrect;
+
+                if (onlyWrong && isCorrect) return;
+
+                const correctOpt = qObj.options.find(o => o.isCorrect);
+                const userOptText = userAns !== undefined ? qObj.options[userAns].text : 'Немає відповіді';
+
+                const card = document.createElement('div');
+                card.className = `p-4 rounded-xl border ${isCorrect
+                    ? 'border-emerald-200 dark:border-emerald-900/60 bg-emerald-50/40 dark:bg-emerald-950/20'
+                    : 'border-rose-200 dark:border-rose-900/60 bg-rose-50/40 dark:bg-rose-950/20'}`;
+
+                card.innerHTML = `
+                    <div class="flex items-center justify-between gap-2 text-xs mb-1.5">
+                        <span class="font-bold text-slate-500">№ ${qObj.id} • ${qObj.topic}</span>
+                        <span class="font-bold ${isCorrect ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">
+                            ${isCorrect ? '✓ Правильно' : '✕ Помилка'}
+                        </span>
+                    </div>
+                    <div class="font-semibold text-sm sm:text-base text-slate-900 dark:text-white mb-2">${qObj.q}</div>
+                    <div class="text-xs sm:text-sm space-y-1">
+                        ${!isCorrect ? `<div class="text-rose-700 dark:text-rose-300"><span class="font-semibold">Твоя відповідь:</span> ${userOptText}</div>` : ''}
+                        <div class="text-emerald-700 dark:text-emerald-300"><span class="font-semibold">Правильна відповідь:</span> ${correctOpt.text}</div>
+                        <div class="text-slate-600 dark:text-slate-400 pt-1 text-xs"><span class="font-semibold">💡 Пояснення:</span> ${qObj.exp}</div>
+                    </div>
+                `;
+                listEl.appendChild(card);
+            });
+
+            if (listEl.innerHTML === '') {
+                listEl.innerHTML = `<div class="text-center py-6 text-sm text-slate-500">Жодної помилки не знайдено!</div>`;
+            }
+        }
+
+        // ==========================================
+        // 11. ШПАРГАЛКА / БАЗА ВСІХ ТЕСТІВ
+        // ==========================================
+        function openCheatSheet() {
+            const select = document.getElementById('topic-filter-select');
+            if (select.options.length === 1) {
+                TOPICS.forEach(t => {
+                    const opt = document.createElement('option');
+                    opt.value = t.id;
+                    opt.textContent = `${t.title} (${t.range[0]}–${t.range[1]})`;
+                    select.appendChild(opt);
+                });
+            }
+            renderCheatSheet();
+            showView('view-cheatsheet');
+        }
+
+        function renderCheatSheet() {
+            const query = document.getElementById('search-input').value.trim().toLowerCase();
+            const topicId = document.getElementById('topic-filter-select').value;
+            const listEl = document.getElementById('cheatsheet-list');
+            listEl.innerHTML = '';
+
+            const filtered = QUESTIONS.filter(item => {
+                if (topicId !== 'all') {
+                    const t = TOPICS.find(tp => tp.id === Number(topicId));
+                    if (t && (item.id < t.range[0] || item.id > t.range[1])) return false;
+                }
+                if (query) {
+                    const inQ = item.q.toLowerCase().includes(query);
+                    const inOpts = item.options.some(o => o.toLowerCase().includes(query));
+                    const inExp = item.exp.toLowerCase().includes(query);
+                    const inId = String(item.id) === query;
+                    return inQ || inOpts || inExp || inId;
+                }
+                return true;
+            });
+
+            document.getElementById('cheatsheet-counter').textContent = `Знайдено: ${filtered.length}`;
+
+            filtered.forEach(item => {
+                const topic = getTopicByQuestionId(item.id);
+                const card = document.createElement('div');
+                card.className = "bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3";
+
+                const optionsHtml = item.options.map((opt, idx) => {
+                    const isRight = idx === item.a;
+                    return `
+                        <div class="px-3 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-2 ${isRight
+                            ? 'bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-300 dark:border-emerald-800 text-emerald-900 dark:text-emerald-200 font-semibold'
+                            : 'bg-slate-50 dark:bg-slate-800/50 text-slate-600 dark:text-slate-400'}">
+                            <span>${isRight ? '✅' : '•'}</span>
+                            <span>${opt}</span>
+                        </div>
+                    `;
+                }).join('');
+
+                card.innerHTML = `
+                    <div class="flex items-center justify-between gap-2 text-xs text-slate-400">
+                        <span class="font-bold text-indigo-600 dark:text-indigo-400">№ ${item.id}</span>
+                        <span>${topic.title}</span>
+                    </div>
+                    <h4 class="font-bold text-sm sm:text-base text-slate-900 dark:text-white leading-snug">${item.q}</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        ${optionsHtml}
+                    </div>
+                    <div>
+                        <button onclick="this.nextElementSibling.classList.toggle('hidden')" class="text-xs font-semibold text-amber-700 dark:text-amber-300 hover:underline flex items-center gap-1">
+                            <span>💡 Пояснення</span>
+                        </button>
+                        <div class="hidden mt-2 p-3 rounded-xl bg-amber-50/80 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+                            ${item.exp}
+                        </div>
+                    </div>
+                `;
+                listEl.appendChild(card);
+            });
+
+            if (filtered.length === 0) {
+                listEl.innerHTML = `<div class="text-center py-10 text-slate-500 text-sm">За вашим запитом нічого не знайдено.</div>`;
+            }
+        }
+
+        // Ініціалізація при завантаженні
+        window.onload = function () {
+            loadState();
+            updateDashboardStats();
+        };
+    </script>
+</body>
+</html>
